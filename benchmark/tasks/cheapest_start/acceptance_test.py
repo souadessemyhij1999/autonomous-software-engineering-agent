@@ -45,6 +45,7 @@ def test_r3_float_noise_counts_as_tie():
         (([1, 2, 3], 1), {"earliest": 2, "latest": 1}),
         (([5, 3, 1, 4], 2), {"earliest": 3}),
         (([], 1), {}),
+        (([1, 2, 3], 2), {"earliest": 2, "latest": 5}),
     ],
 )
 def test_r4_value_errors(args, kwargs):

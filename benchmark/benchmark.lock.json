@@ -3,13 +3,13 @@
   "tasks": {
     "appliance_config": {
       "spec": "1ce477f6567c0dddf94153e7ca9348a3bf37b119a2272632f1861b3c5bc0a2c6",
-      "acceptance_test": "70e0bb2ef801226a80b34b10071d7d0eaf1960aee6f3b2852d43fcb6b562b2c5",
-      "acceptance_count": 27
+      "acceptance_test": "4072494aa01b782190ad8f45d26b6649b09446945c7aca14625b192188a2859a",
+      "acceptance_count": 29
     },
     "cheapest_start": {
       "spec": "0217486ba72f6e8717f0a490258dca2c5cc5ac7522a969dd32fea3242484c198",
-      "acceptance_test": "37a9553e8bb13ac5191ab3ed3b93fa40759afa1e19869189a72b9ef375995aa7",
-      "acceptance_count": 24
+      "acceptance_test": "90f6e217304d51ee49f32fdbfbc85751d99da23e5379ec3033955cb58bb7beae",
+      "acceptance_count": 25
     },
     "debounce": {
       "spec": "781b97bcd6119a4f1f55772b98ee38a18df4f2221dbe5ae0d09c19cbb575414b",
@@ -23,12 +23,12 @@
     },
     "energy_report": {
       "spec": "dc97421c8042ab5b2be20d9a39df1f1d519b1e54cb7ce95ae026fc77afb5f536",
-      "acceptance_test": "caae13fc3b5657df984c5bd1c8a6e0b0fa15f9e57e2d23fccf523edf441a9e32",
-      "acceptance_count": 21
+      "acceptance_test": "eeecca698c974d0c49d10fd9c839a3c7601c934d29f912e1ddc7b857873eb5e7",
+      "acceptance_count": 22
     },
     "error_log": {
       "spec": "abbd5e7f5219a06ddf742f6fa54bc2aba0a71205e03f07a701c7706146129509",
-      "acceptance_test": "d9a76fed90052848364bf3b71a2043d29f2375cb2c0cf9b71c347a3a81065e6e",
+      "acceptance_test": "9ea0695ea3893556b68822b8657b9f6090ea83ecd1cdcef1b0836d196485cb27",
       "acceptance_count": 22
     },
     "firmware_version": {

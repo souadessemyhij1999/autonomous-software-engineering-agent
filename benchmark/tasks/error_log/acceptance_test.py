@@ -30,6 +30,7 @@ def test_r2_counts_every_occurrence():
 def test_r3_sorted_by_count_then_code():
     assert summarize_errors(LOG) == [("E042", 3), ("E107", 2), ("E003", 1)]
     assert summarize_errors(["[E200]", "[E100]", "[E300]", "[E100]"]) == [("E100", 2), ("E200", 1), ("E300", 1)]
+    assert summarize_errors(["[E900] [E500]", "[E700]"]) == [("E500", 1), ("E700", 1), ("E900", 1)]
 
 
 @pytest.mark.parametrize("top,expected", [(1, [("E042", 3)]), (2, [("E042", 3), ("E107", 2)]), (10, None)])

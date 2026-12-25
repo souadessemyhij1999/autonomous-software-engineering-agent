@@ -66,6 +66,11 @@ def test_r5_dishwasher_rules():
     ]
 
 
+@pytest.mark.parametrize("temp,expected", [(40, []), (39, ["range:max_temp_c"])])
+def test_r5_dishwasher_lower_bound(temp, expected):
+    assert check_config(cfg(device="dishwasher", program="quick", max_temp_c=temp)) == expected
+
+
 def test_r5_checks_skipped_for_missing_or_wrong_type():
     assert check_config(cfg(max_temp_c=...)) == ["missing:max_temp_c"]
     assert check_config(cfg(program=7, max_temp_c="hot")) == ["type:max_temp_c", "type:program"]

@@ -50,6 +50,11 @@ def test_r4_invalid_readings_are_ignored(bad):
     assert energy_report([bad, r("fridge", 1, 1)]) == {"fridge": {"total_kwh": 1, "peak_hour": 1, "count": 1}}
 
 
+def test_r1_hour_bounds_are_valid():
+    result = energy_report([r("heater", 1, 0), r("heater", 2, 23)])
+    assert result == {"heater": {"total_kwh": 3, "peak_hour": 23, "count": 2}}
+
+
 def test_r4_zero_kwh_is_valid():
     assert energy_report([r("lamp", 0, 4)]) == {"lamp": {"total_kwh": 0, "peak_hour": 4, "count": 1}}
 
