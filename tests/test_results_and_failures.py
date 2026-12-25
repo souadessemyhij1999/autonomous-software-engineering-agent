@@ -1,9 +1,10 @@
 import pytest
-from conftest import ACCEPTANCE, BUGGY, GOOD
 
 from tdd_agent.failures import FeedbackConfig, build_feedback, classify_run, classify_test, regressions
 from tdd_agent.policy import Violation
 from tdd_agent.sandbox.results import RunResult, TestCaseResult, parse_junit
+
+from conftest import ACCEPTANCE, BUGGY, GOOD
 
 
 def case(name="test_r1_x", outcome="failed", message="", details=""):
@@ -43,7 +44,7 @@ def test_classify_run_priorities():
     assert classify_run(None, violations=[Violation(1, "syntax", "x")]) == "syntax_error"
     assert classify_run(run(status="timeout")) == "timeout"
     assert classify_run(run(status="tamper")) == "tamper"
-    assert classify_run(run(status="runner_error")) == "import_error"
+    assert classify_run(run(status="runner_error")) == "no_results"
     passing = run(case(outcome="passed"), exit_code=0)
     assert classify_run(passing) is None
     assert classify_run(passing, expected=2) == "incomplete"

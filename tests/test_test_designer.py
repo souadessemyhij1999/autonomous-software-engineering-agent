@@ -1,9 +1,10 @@
 import pytest
-from conftest import BUGGY, GOOD, ScriptedBackend, fenced
 
 from tdd_agent.policy import check_code
 from tdd_agent.tasks import load_tasks
 from tdd_agent.test_designer import design_tests, example_tests, sanitize_model_tests
+
+from conftest import BUGGY, GOOD, ScriptedBackend, fenced
 
 MODEL_TESTS = """\
 import pytest

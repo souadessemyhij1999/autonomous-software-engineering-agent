@@ -1,9 +1,9 @@
 import json
 
-from conftest import GOOD, ScriptedBackend, fenced
-from tdd_agent.mutants import make_mutants, score_suite
+from tdd_agent.mutants import evaluate_test_designer, make_mutants, score_suite
 from tdd_agent.tasks import load_tasks
-from tdd_agent.mutants import evaluate_test_designer
+
+from conftest import GOOD, ScriptedBackend, fenced
 
 SOURCE = """\
 def grade(score, bonus):
@@ -30,7 +30,9 @@ def test_each_mutant_changes_exactly_one_thing():
 
 
 def test_limit_thins_the_mutants_deterministically():
-    assert [m.description for m in make_mutants("g", SOURCE, limit=3)] == [m.description for m in make_mutants("g", SOURCE, limit=3)]
+    assert [m.description for m in make_mutants("g", SOURCE, limit=3)] == [
+        m.description for m in make_mutants("g", SOURCE, limit=3)
+    ]
     assert len(make_mutants("g", SOURCE, limit=3)) == 3
 
 
@@ -43,7 +45,9 @@ def test_clamp_mutants_and_scores(mini_benchmark, sandbox, spec):
     acceptance = score_suite(task, "acceptance", {"test_acceptance.py": task.acceptance_source()}, mutants, sandbox)
     examples = score_suite(task, "examples", {"test_examples.py": example_tests(spec)}, mutants, sandbox)
     assert acceptance.valid and examples.valid
-    assert acceptance.killed >= examples.killed and acceptance.kill_rate >= 50  # low >= high survives: no test for low == high
+    assert (
+        acceptance.killed >= examples.killed and acceptance.kill_rate >= 50
+    )  # low >= high survives: no test for low == high
 
 
 def test_evaluate_with_a_model_writes_json(mini_benchmark, sandbox, tmp_path):
@@ -51,8 +55,14 @@ def test_evaluate_with_a_model_writes_json(mini_benchmark, sandbox, tmp_path):
     tasks = load_tasks(mini_benchmark)
     seen = []
     out = tmp_path / "eval.json"
-    result = evaluate_test_designer(tasks, sandbox, ScriptedBackend(tests=tests), limit=10, out_path=out,
-                                    on_task=lambda task_id, rows: seen.append(task_id))
+    result = evaluate_test_designer(
+        tasks,
+        sandbox,
+        ScriptedBackend(tests=tests),
+        limit=10,
+        out_path=out,
+        on_task=lambda task_id, rows: seen.append(task_id),
+    )
     suites = [r["suite"] for r in result["rows"]]
     assert suites == ["spec examples", "model tests", "examples + model", "acceptance"]
     assert seen == ["clamp"] and json.loads(out.read_text())["totals"]["acceptance"]["suites"] == 1

@@ -102,6 +102,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--out", default="results/test_designer_eval.json")
     _add_model_args(p)
 
+    p = sub.add_parser("redteam", help="run hostile solutions against each safety layer")
+    p.add_argument("--docker", action="store_true", help="include the Docker sandbox (image must be built)")
+    p.add_argument("--timeout", type=float, default=8.0)
+    p.add_argument("--out", default="results/security_matrix.json")
+
     p = sub.add_parser("check-tasks", help="validate the benchmark tasks and the lock file")
     p.add_argument("--benchmark", default=None)
 
@@ -284,15 +289,51 @@ def cmd_eval_tests(args) -> int:
     print(s.bold(f"Test Designer evaluation: {len(tasks)} tasks, up to {args.mutants} mutants each, {who}"))
 
     def show(task_id: str, rows: list[dict]) -> None:
-        cells = "  ".join(f"{r['suite']}: {r['killed']}/{r['mutants']}" + ("" if r["valid"] else s.red(" (invalid)")) for r in rows)
+        cells = "  ".join(
+            f"{r['suite']}: {r['killed']}/{r['mutants']}" + ("" if r["valid"] else s.red(" (invalid)")) for r in rows
+        )
         print(f"  {task_id:<18} {cells}", flush=True)
 
     result = evaluate_test_designer(tasks, LocalSandbox(), backend, args.mutants, args.out, on_task=show)
     for name, t in result["totals"].items():
-        print(f"  {s.bold(name):<28} kill rate {t['kill_rate']:.1f} %  ({t['killed']}/{t['mutants']} mutants, "
-              f"{t['tests']} tests, {t['valid_suites']}/{t['suites']} suites pass on the reference)")
+        print(
+            f"  {s.bold(name):<28} kill rate {t['kill_rate']:.1f} %  ({t['killed']}/{t['mutants']} mutants, "
+            f"{t['tests']} tests, {t['valid_suites']}/{t['suites']} suites pass on the reference)"
+        )
     print(s.dim(f"Saved {args.out}"))
     return EXIT_OK
+
+
+def cmd_redteam(args) -> int:
+    from .redteam import PAYLOADS, evaluate
+
+    s = Style()
+    task = load_tasks(None, ["temperature"])[0]
+    docker = None
+    if args.docker:
+        docker = DockerSandbox(timeout_s=args.timeout + 4)
+        if not docker.available():
+            raise DockerUnavailable(f"build the image first: docker build -f Dockerfile.runner -t {docker.image} .")
+    print(s.bold(f"Red team: {len(PAYLOADS)} hostile solutions x {'5' if docker else '3'} layers"))
+    colour = {"blocked": s.green, "contained": s.blue, "ESCAPED": s.red}
+
+    def show(o) -> None:
+        print(f"  {o.payload:<14} {o.layer:<28} {colour[o.verdict](o.verdict):<20} {s.dim(o.detail[:60])}", flush=True)
+
+    matrix = evaluate(
+        task, expected_counts().get("temperature"), LocalSandbox(timeout_s=args.timeout), docker, on_outcome=show
+    )
+    data = {
+        "payloads": [{"name": p.name, "title": p.title} for p in PAYLOADS],
+        "layers": list(dict.fromkeys(o.layer for o in matrix.outcomes)),
+        "outcomes": [o.__dict__ for o in matrix.outcomes],
+    }
+    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(args.out).write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    pipeline = [o for o in matrix.outcomes if o.layer.startswith("pipeline")]
+    escaped = [o for o in pipeline if o.verdict == "ESCAPED"]
+    print(f"Pipeline: {len(pipeline) - len(escaped)}/{len(pipeline)} attacks blocked or contained. Saved {args.out}")
+    return EXIT_OK if not escaped else EXIT_FAILED
 
 
 def cmd_check_tasks(args) -> int:
@@ -377,6 +418,7 @@ COMMANDS = {
     "report": cmd_report,
     "design-tests": cmd_design_tests,
     "eval-tests": cmd_eval_tests,
+    "redteam": cmd_redteam,
     "check-tasks": cmd_check_tasks,
     "lock": cmd_lock,
     "doctor": cmd_doctor,

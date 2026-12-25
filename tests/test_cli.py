@@ -1,10 +1,11 @@
 import json
 
 import pytest
-from conftest import ACCEPTANCE, SPEC
 
 from tdd_agent.cli import Style, build_parser, main
 from tdd_agent.tasks import write_lock
+
+from conftest import ACCEPTANCE, SPEC
 
 
 def test_solve_a_benchmark_task_with_the_mock(capsys, tmp_path):

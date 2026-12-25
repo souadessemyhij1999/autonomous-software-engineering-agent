@@ -1,8 +1,9 @@
 import pytest
-from conftest import SPEC
 
 from tdd_agent.spec import SpecError, load_spec, parse_spec
 from tdd_agent.tasks import load_tasks
+
+from conftest import SPEC
 
 
 def test_parses_title_interface_and_requirements(spec):

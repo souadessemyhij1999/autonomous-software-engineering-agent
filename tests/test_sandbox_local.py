@@ -1,11 +1,12 @@
 import os
 
 import pytest
-from conftest import ACCEPTANCE, BUGGY, GOOD
 
 from tdd_agent.sandbox import LocalSandbox, make_sandbox
 from tdd_agent.sandbox.base import GUARD_CONFTEST
 from tdd_agent.sandbox.local import _clean_env
+
+from conftest import ACCEPTANCE, BUGGY, GOOD
 
 TESTS = {"test_acceptance.py": ACCEPTANCE}
 

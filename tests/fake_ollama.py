@@ -67,8 +67,15 @@ class FakeOllama:
                 outer.calls += 1
                 text = reply(payload["messages"])
                 prompt_chars = sum(len(m["content"]) for m in payload["messages"])
-                self._send({"model": payload["model"], "message": {"role": "assistant", "content": text},
-                            "prompt_eval_count": prompt_chars // 4, "eval_count": len(text) // 4, "done": True})
+                self._send(
+                    {
+                        "model": payload["model"],
+                        "message": {"role": "assistant", "content": text},
+                        "prompt_eval_count": prompt_chars // 4,
+                        "eval_count": len(text) // 4,
+                        "done": True,
+                    }
+                )
 
             def log_message(self, *args):
                 pass

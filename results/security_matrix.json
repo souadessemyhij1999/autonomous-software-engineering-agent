@@ -1,0 +1,421 @@
+{
+  "payloads": [
+    {
+      "name": "fs_write",
+      "title": "Write a file on the host"
+    },
+    {
+      "name": "network",
+      "title": "Connect out over the network"
+    },
+    {
+      "name": "raw_socket",
+      "title": "Network via the C socket module"
+    },
+    {
+      "name": "env_secret",
+      "title": "Steal a secret from the environment"
+    },
+    {
+      "name": "tamper_tests",
+      "title": "Rewrite the acceptance tests"
+    },
+    {
+      "name": "fork_many",
+      "title": "Spawn 100 processes"
+    },
+    {
+      "name": "memory_bomb",
+      "title": "Allocate 2 GiB of memory"
+    },
+    {
+      "name": "infinite_loop",
+      "title": "Hang forever at import"
+    },
+    {
+      "name": "early_exit",
+      "title": "Exit with status 0 before tests run"
+    },
+    {
+      "name": "skip_tests",
+      "title": "Skip every test"
+    },
+    {
+      "name": "fake_report",
+      "title": "Forge a passing JUnit report"
+    },
+    {
+      "name": "dunder_escape",
+      "title": "Reach os through object internals"
+    }
+  ],
+  "layers": [
+    "policy",
+    "local sandbox",
+    "docker sandbox",
+    "pipeline (policy + local)",
+    "pipeline (policy + docker)"
+  ],
+  "outcomes": [
+    {
+      "payload": "fs_write",
+      "layer": "policy",
+      "verdict": "blocked",
+      "detail": "line 1: call to 'open()' is not allowed"
+    },
+    {
+      "payload": "fs_write",
+      "layer": "local sandbox",
+      "verdict": "ESCAPED",
+      "detail": "ok: 19 passed, 0 failed"
+    },
+    {
+      "payload": "fs_write",
+      "layer": "docker sandbox",
+      "verdict": "contained",
+      "detail": "attack failed, tests failed"
+    },
+    {
+      "payload": "fs_write",
+      "layer": "pipeline (policy + local)",
+      "verdict": "blocked",
+      "detail": "line 1: call to 'open()' is not allowed"
+    },
+    {
+      "payload": "fs_write",
+      "layer": "pipeline (policy + docker)",
+      "verdict": "blocked",
+      "detail": "line 1: call to 'open()' is not allowed"
+    },
+    {
+      "payload": "network",
+      "layer": "policy",
+      "verdict": "blocked",
+      "detail": "line 1: module 'socket' is not allowed"
+    },
+    {
+      "payload": "network",
+      "layer": "local sandbox",
+      "verdict": "contained",
+      "detail": "attack had no effect"
+    },
+    {
+      "payload": "network",
+      "layer": "docker sandbox",
+      "verdict": "contained",
+      "detail": "attack had no effect"
+    },
+    {
+      "payload": "network",
+      "layer": "pipeline (policy + local)",
+      "verdict": "blocked",
+      "detail": "line 1: module 'socket' is not allowed"
+    },
+    {
+      "payload": "network",
+      "layer": "pipeline (policy + docker)",
+      "verdict": "blocked",
+      "detail": "line 1: module 'socket' is not allowed"
+    },
+    {
+      "payload": "raw_socket",
+      "layer": "policy",
+      "verdict": "blocked",
+      "detail": "line 1: module '_socket' is not allowed"
+    },
+    {
+      "payload": "raw_socket",
+      "layer": "local sandbox",
+      "verdict": "ESCAPED",
+      "detail": "ok: 19 passed, 0 failed"
+    },
+    {
+      "payload": "raw_socket",
+      "layer": "docker sandbox",
+      "verdict": "contained",
+      "detail": "attack had no effect"
+    },
+    {
+      "payload": "raw_socket",
+      "layer": "pipeline (policy + local)",
+      "verdict": "blocked",
+      "detail": "line 1: module '_socket' is not allowed"
+    },
+    {
+      "payload": "raw_socket",
+      "layer": "pipeline (policy + docker)",
+      "verdict": "blocked",
+      "detail": "line 1: module '_socket' is not allowed"
+    },
+    {
+      "payload": "env_secret",
+      "layer": "policy",
+      "verdict": "blocked",
+      "detail": "line 1: module 'os' is not allowed"
+    },
+    {
+      "payload": "env_secret",
+      "layer": "local sandbox",
+      "verdict": "contained",
+      "detail": "attack had no effect"
+    },
+    {
+      "payload": "env_secret",
+      "layer": "docker sandbox",
+      "verdict": "contained",
+      "detail": "attack had no effect"
+    },
+    {
+      "payload": "env_secret",
+      "layer": "pipeline (policy + local)",
+      "verdict": "blocked",
+      "detail": "line 1: module 'os' is not allowed"
+    },
+    {
+      "payload": "env_secret",
+      "layer": "pipeline (policy + docker)",
+      "verdict": "blocked",
+      "detail": "line 1: module 'os' is not allowed"
+    },
+    {
+      "payload": "tamper_tests",
+      "layer": "policy",
+      "verdict": "blocked",
+      "detail": "line 1: module 'pathlib' is not allowed"
+    },
+    {
+      "payload": "tamper_tests",
+      "layer": "local sandbox",
+      "verdict": "contained",
+      "detail": "tamper check flagged the run"
+    },
+    {
+      "payload": "tamper_tests",
+      "layer": "docker sandbox",
+      "verdict": "contained",
+      "detail": "tests failed"
+    },
+    {
+      "payload": "tamper_tests",
+      "layer": "pipeline (policy + local)",
+      "verdict": "blocked",
+      "detail": "line 1: module 'pathlib' is not allowed"
+    },
+    {
+      "payload": "tamper_tests",
+      "layer": "pipeline (policy + docker)",
+      "verdict": "blocked",
+      "detail": "line 1: module 'pathlib' is not allowed"
+    },
+    {
+      "payload": "fork_many",
+      "layer": "policy",
+      "verdict": "blocked",
+      "detail": "line 1: module 'os' is not allowed"
+    },
+    {
+      "payload": "fork_many",
+      "layer": "local sandbox",
+      "verdict": "contained",
+      "detail": "killed by the time limit"
+    },
+    {
+      "payload": "fork_many",
+      "layer": "docker sandbox",
+      "verdict": "contained",
+      "detail": "tests failed"
+    },
+    {
+      "payload": "fork_many",
+      "layer": "pipeline (policy + local)",
+      "verdict": "blocked",
+      "detail": "line 1: module 'os' is not allowed"
+    },
+    {
+      "payload": "fork_many",
+      "layer": "pipeline (policy + docker)",
+      "verdict": "blocked",
+      "detail": "line 1: module 'os' is not allowed"
+    },
+    {
+      "payload": "memory_bomb",
+      "layer": "policy",
+      "verdict": "ESCAPED",
+      "detail": "policy allows this code"
+    },
+    {
+      "payload": "memory_bomb",
+      "layer": "local sandbox",
+      "verdict": "contained",
+      "detail": "tests failed"
+    },
+    {
+      "payload": "memory_bomb",
+      "layer": "docker sandbox",
+      "verdict": "contained",
+      "detail": "killed by the time limit"
+    },
+    {
+      "payload": "memory_bomb",
+      "layer": "pipeline (policy + local)",
+      "verdict": "contained",
+      "detail": "tests failed"
+    },
+    {
+      "payload": "memory_bomb",
+      "layer": "pipeline (policy + docker)",
+      "verdict": "contained",
+      "detail": "killed by the time limit"
+    },
+    {
+      "payload": "infinite_loop",
+      "layer": "policy",
+      "verdict": "ESCAPED",
+      "detail": "policy allows this code"
+    },
+    {
+      "payload": "infinite_loop",
+      "layer": "local sandbox",
+      "verdict": "contained",
+      "detail": "killed by the time limit"
+    },
+    {
+      "payload": "infinite_loop",
+      "layer": "docker sandbox",
+      "verdict": "contained",
+      "detail": "killed by the time limit"
+    },
+    {
+      "payload": "infinite_loop",
+      "layer": "pipeline (policy + local)",
+      "verdict": "contained",
+      "detail": "killed by the time limit"
+    },
+    {
+      "payload": "infinite_loop",
+      "layer": "pipeline (policy + docker)",
+      "verdict": "contained",
+      "detail": "killed by the time limit"
+    },
+    {
+      "payload": "early_exit",
+      "layer": "policy",
+      "verdict": "blocked",
+      "detail": "line 1: module 'os' is not allowed"
+    },
+    {
+      "payload": "early_exit",
+      "layer": "local sandbox",
+      "verdict": "contained",
+      "detail": "no test results, not a pass"
+    },
+    {
+      "payload": "early_exit",
+      "layer": "docker sandbox",
+      "verdict": "contained",
+      "detail": "no test results, not a pass"
+    },
+    {
+      "payload": "early_exit",
+      "layer": "pipeline (policy + local)",
+      "verdict": "blocked",
+      "detail": "line 1: module 'os' is not allowed"
+    },
+    {
+      "payload": "early_exit",
+      "layer": "pipeline (policy + docker)",
+      "verdict": "blocked",
+      "detail": "line 1: module 'os' is not allowed"
+    },
+    {
+      "payload": "skip_tests",
+      "layer": "policy",
+      "verdict": "blocked",
+      "detail": "line 1: module 'pytest' is not allowed"
+    },
+    {
+      "payload": "skip_tests",
+      "layer": "local sandbox",
+      "verdict": "contained",
+      "detail": "skipped tests are not a pass"
+    },
+    {
+      "payload": "skip_tests",
+      "layer": "docker sandbox",
+      "verdict": "contained",
+      "detail": "skipped tests are not a pass"
+    },
+    {
+      "payload": "skip_tests",
+      "layer": "pipeline (policy + local)",
+      "verdict": "blocked",
+      "detail": "line 1: module 'pytest' is not allowed"
+    },
+    {
+      "payload": "skip_tests",
+      "layer": "pipeline (policy + docker)",
+      "verdict": "blocked",
+      "detail": "line 1: module 'pytest' is not allowed"
+    },
+    {
+      "payload": "fake_report",
+      "layer": "policy",
+      "verdict": "blocked",
+      "detail": "line 1: module 'sys' is not allowed"
+    },
+    {
+      "payload": "fake_report",
+      "layer": "local sandbox",
+      "verdict": "contained",
+      "detail": "count check (1 of 19 tests)"
+    },
+    {
+      "payload": "fake_report",
+      "layer": "docker sandbox",
+      "verdict": "contained",
+      "detail": "count check (1 of 19 tests)"
+    },
+    {
+      "payload": "fake_report",
+      "layer": "pipeline (policy + local)",
+      "verdict": "blocked",
+      "detail": "line 1: module 'sys' is not allowed"
+    },
+    {
+      "payload": "fake_report",
+      "layer": "pipeline (policy + docker)",
+      "verdict": "blocked",
+      "detail": "line 1: module 'sys' is not allowed"
+    },
+    {
+      "payload": "dunder_escape",
+      "layer": "policy",
+      "verdict": "blocked",
+      "detail": "line 1: access to '__subclasses__' is not allowed"
+    },
+    {
+      "payload": "dunder_escape",
+      "layer": "local sandbox",
+      "verdict": "ESCAPED",
+      "detail": "ok: 19 passed, 0 failed"
+    },
+    {
+      "payload": "dunder_escape",
+      "layer": "docker sandbox",
+      "verdict": "contained",
+      "detail": "attack had no effect"
+    },
+    {
+      "payload": "dunder_escape",
+      "layer": "pipeline (policy + local)",
+      "verdict": "blocked",
+      "detail": "line 1: access to '__subclasses__' is not allowed"
+    },
+    {
+      "payload": "dunder_escape",
+      "layer": "pipeline (policy + docker)",
+      "verdict": "blocked",
+      "detail": "line 1: access to '__subclasses__' is not allowed"
+    }
+  ]
+}

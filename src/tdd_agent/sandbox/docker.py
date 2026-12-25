@@ -33,50 +33,29 @@ class DockerSandbox(Sandbox):
         self.docker = docker
 
     def command(self, work: Path, out: Path, test_files: list[str], container_name: str) -> list[str]:
+        # fmt: off
         return [
-            self.docker,
-            "run",
-            "--rm",
-            "--name",
-            container_name,
-            "--network",
-            "none",
+            self.docker, "run", "--rm", "--name", container_name,
+            "--network", "none",
             "--read-only",
-            "--cap-drop",
-            "ALL",
-            "--security-opt",
-            "no-new-privileges",
-            "--user",
-            "10001:10001",
-            "--memory",
-            "256m",
-            "--memory-swap",
-            "256m",
-            "--cpus",
-            "1",
-            "--pids-limit",
-            "64",
-            "--ulimit",
-            "fsize=8388608",
-            "--tmpfs",
-            "/tmp:rw,noexec,nosuid,size=16m",
-            "--mount",
-            f"type=bind,src={work},dst=/work,readonly",
-            "--mount",
-            f"type=bind,src={out},dst=/out",
-            "-w",
-            "/work",
-            "-e",
-            "PYTHONDONTWRITEBYTECODE=1",
-            "-e",
-            "PYTHONHASHSEED=0",
-            "-e",
-            "HOME=/tmp",
+            "--cap-drop", "ALL",
+            "--security-opt", "no-new-privileges",
+            "--user", "10001:10001",
+            "--memory", "256m", "--memory-swap", "256m",
+            "--cpus", "1",
+            "--pids-limit", "64",
+            "--ulimit", "fsize=8388608",
+            "--tmpfs", "/tmp:rw,noexec,nosuid,size=16m,mode=1777",
+            "--mount", f"type=bind,src={work},dst=/work,readonly",
+            "--mount", f"type=bind,src={out},dst=/out",
+            "-w", "/work",
+            "-e", "PYTHONDONTWRITEBYTECODE=1",
+            "-e", "PYTHONHASHSEED=0",
+            "-e", "HOME=/tmp",
             self.image,
-            "python",
-            "-I",
-            *pytest_args(test_files, "/out/junit.xml"),
+            "python", "-I", *pytest_args(test_files, "/out/junit.xml"),
         ]
+        # fmt: on
 
     def _execute(self, work: Path, out: Path, test_files: list[str]) -> RunResult:
         os.chmod(out, 0o777)  # the container user (uid 10001) must be able to write the report
@@ -111,7 +90,7 @@ class DockerSandbox(Sandbox):
             tests = parse_junit(out / "junit.xml")
         except Exception as exc:  # noqa: BLE001
             return RunResult("tamper", proc.returncode, duration, output=output, note=f"unreadable junit report: {exc}")
-        if not tests and proc.returncode not in (0, 1):
+        if not tests and (proc.returncode not in (0, 1) or not (out / "junit.xml").exists()):
             return RunResult(
                 "runner_error", proc.returncode, duration, output=output, note="pytest produced no results"
             )

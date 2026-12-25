@@ -1,9 +1,10 @@
 import pytest
-from conftest import ACCEPTANCE, BUGGY, GOOD, ScriptedBackend, fenced
 
 from tdd_agent.engine import Engine
 from tdd_agent.graph import END, Graph, GraphError
 from tdd_agent.workflows import WORKFLOWS, get_workflows
+
+from conftest import ACCEPTANCE, BUGGY, GOOD, ScriptedBackend, fenced
 
 A, B, C = WORKFLOWS["A"], WORKFLOWS["B"], WORKFLOWS["C"]
 NOT_RAISING_TESTS = fenced("from solution import clamp\n\ndef test_r3_middle():\n    assert clamp(4, 0, 10) == 4\n")

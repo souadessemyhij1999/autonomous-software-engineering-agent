@@ -45,3 +45,7 @@ ignore = ["E501"]  # the formatter owns line length; long strings stay readable
 [tool.coverage.run]
 branch = true
 source = ["tdd_agent"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["tdd_agent"]
+known-local-folder = ["conftest", "fake_ollama"]

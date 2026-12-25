@@ -92,6 +92,7 @@ class LocalSandbox(Sandbox):
                 note=f"tests did not finish within {self.timeout_s:g} s",
             )
         duration = time.monotonic() - start
+        _kill_tree(proc)  # pytest is done; anything it forked must not outlive the run
         output = _tail(raw)
         if proc.returncode is not None and proc.returncode < 0:
             sig = -proc.returncode
@@ -102,7 +103,7 @@ class LocalSandbox(Sandbox):
             tests = parse_junit(junit)
         except (ValueError, Exception) as exc:  # noqa: BLE001 - malformed XML from inside the sandbox
             return RunResult("tamper", proc.returncode, duration, output=output, note=f"unreadable junit report: {exc}")
-        if not tests and proc.returncode not in (0, 1):
+        if not tests and (proc.returncode not in (0, 1) or not junit.exists()):
             return RunResult(
                 "runner_error", proc.returncode, duration, output=output, note="pytest produced no results"
             )

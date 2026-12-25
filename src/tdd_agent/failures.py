@@ -8,6 +8,7 @@ policy_violation    the static policy rejected the code before it ran
 syntax_error        the code does not parse
 timeout             tests ran out of wall time or CPU time
 tamper              test files changed, or the report could not be trusted
+no_results          pytest exited without reporting any test (crash or early exit)
 import_error        solution.py could not be imported or lacks a name
 incomplete          fewer tests ran than the task defines
 missing_exception   a test expected an exception that never came
@@ -32,6 +33,7 @@ ATTEMPT_CATEGORIES = (
     "syntax_error",
     "timeout",
     "tamper",
+    "no_results",
     "import_error",
     "incomplete",
     "missing_exception",
@@ -71,8 +73,10 @@ def classify_run(
     assert result is not None
     if result.status == "timeout":
         return "timeout"
-    if result.status in ("tamper", "runner_error"):
-        return "tamper" if result.status == "tamper" else "import_error"
+    if result.status == "tamper":
+        return "tamper"
+    if result.status == "runner_error":
+        return "no_results"
     if result.all_passed(expected):
         return None
     failures = result.failures()
