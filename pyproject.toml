@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tdd-agent"
+version = "0.3.0"
+description = "A test-driven coding agent: Markdown spec in, tested Python out, plus a benchmark to measure it."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Souad Essemyhij" }]
+dependencies = ["pytest>=8.0,<10"]
+
+[project.optional-dependencies]
+dev = ["pytest-cov>=5", "ruff>=0.6"]
+viz = ["matplotlib>=3.8", "pillow>=10"]
+
+[project.scripts]
+tdd-agent = "tdd_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+tdd_agent = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "docker: needs a running Docker daemon and the runner image",
+    "slow: runs many sandboxed pytest processes",
+]
+addopts = "-p no:cacheprovider"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["benchmark/mock", "tests/payloads"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]  # the formatter owns line length; long strings stay readable
+
+[tool.coverage.run]
+branch = true
+source = ["tdd_agent"]

@@ -1,5 +1,14 @@
 __pycache__/
+*.egg-info/
 .pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 .venv/
-benchmark/tasks/*/_generated/
-reports/results.json
+build/
+dist/
+# local benchmark runs; curated runs are committed under results/
+results/runs/*/
+!results/runs/mock-demo/
+!results/runs/ollama-*/
+.env
