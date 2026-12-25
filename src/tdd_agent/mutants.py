@@ -129,7 +129,9 @@ class SuiteScore:
         return round(100.0 * self.killed / self.mutants, 1) if self.mutants else 0.0
 
 
-def score_suite(task: Task, suite_name: str, files: dict[str, str], mutants: list[Mutant], sandbox: Sandbox) -> SuiteScore:
+def score_suite(
+    task: Task, suite_name: str, files: dict[str, str], mutants: list[Mutant], sandbox: Sandbox
+) -> SuiteScore:
     reference = task.reference_path().read_text(encoding="utf-8")
     base = sandbox.run(reference, files)
     killed = 0
@@ -139,8 +141,14 @@ def score_suite(task: Task, suite_name: str, files: dict[str, str], mutants: lis
     return SuiteScore(task.id, suite_name, base.passed + base.failed, base.all_passed(), killed, len(mutants))
 
 
-def evaluate_test_designer(tasks: list[Task], sandbox: Sandbox, backend: Backend | None = None, limit: int = 40,
-                           out_path: str | Path | None = None, on_task=None) -> dict:
+def evaluate_test_designer(
+    tasks: list[Task],
+    sandbox: Sandbox,
+    backend: Backend | None = None,
+    limit: int = 40,
+    out_path: str | Path | None = None,
+    on_task=None,
+) -> dict:
     """Kill rates of the spec-example tests, the model's tests (if a backend is given) and the acceptance tests."""
     rows: list[dict] = []
     for task in tasks:
@@ -154,7 +162,10 @@ def evaluate_test_designer(tasks: list[Task], sandbox: Sandbox, backend: Backend
         suites["acceptance"] = {"test_acceptance.py": task.acceptance_source()}
         for name, files in suites.items():
             score = score_suite(task, name, files, mutants, sandbox)
-            rows.append(asdict(score) | {"kill_rate": score.kill_rate, "rejected": len(suite.rejected) if name == "model tests" else 0})
+            rows.append(
+                asdict(score)
+                | {"kill_rate": score.kill_rate, "rejected": len(suite.rejected) if name == "model tests" else 0}
+            )
         if on_task:
             on_task(task.id, [r for r in rows if r["task_id"] == task.id])
     totals: dict[str, dict] = {}
@@ -167,7 +178,12 @@ def evaluate_test_designer(tasks: list[Task], sandbox: Sandbox, backend: Backend
         t["suites"] += 1
     for t in totals.values():
         t["kill_rate"] = round(100.0 * t["killed"] / t["mutants"], 1) if t["mutants"] else 0.0
-    result = {"model": backend.describe() if backend else None, "mutants_per_task_limit": limit, "rows": rows, "totals": totals}
+    result = {
+        "model": backend.describe() if backend else None,
+        "mutants_per_task_limit": limit,
+        "rows": rows,
+        "totals": totals,
+    }
     if out_path:
         Path(out_path).parent.mkdir(parents=True, exist_ok=True)
         Path(out_path).write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
