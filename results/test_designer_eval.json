@@ -1,0 +1,324 @@
+{
+  "model": null,
+  "mutants_per_task_limit": 40,
+  "rows": [
+    {
+      "task_id": "appliance_config",
+      "suite": "spec examples",
+      "tests": 3,
+      "valid": true,
+      "killed": 8,
+      "mutants": 16,
+      "kill_rate": 50.0,
+      "rejected": 0
+    },
+    {
+      "task_id": "appliance_config",
+      "suite": "acceptance",
+      "tests": 29,
+      "valid": true,
+      "killed": 15,
+      "mutants": 16,
+      "kill_rate": 93.8,
+      "rejected": 0
+    },
+    {
+      "task_id": "cheapest_start",
+      "suite": "spec examples",
+      "tests": 3,
+      "valid": true,
+      "killed": 13,
+      "mutants": 27,
+      "kill_rate": 48.1,
+      "rejected": 0
+    },
+    {
+      "task_id": "cheapest_start",
+      "suite": "acceptance",
+      "tests": 25,
+      "valid": true,
+      "killed": 26,
+      "mutants": 27,
+      "kill_rate": 96.3,
+      "rejected": 0
+    },
+    {
+      "task_id": "debounce",
+      "suite": "spec examples",
+      "tests": 3,
+      "valid": true,
+      "killed": 9,
+      "mutants": 15,
+      "kill_rate": 60.0,
+      "rejected": 0
+    },
+    {
+      "task_id": "debounce",
+      "suite": "acceptance",
+      "tests": 20,
+      "valid": true,
+      "killed": 14,
+      "mutants": 15,
+      "kill_rate": 93.3,
+      "rejected": 0
+    },
+    {
+      "task_id": "discount",
+      "suite": "spec examples",
+      "tests": 4,
+      "valid": true,
+      "killed": 12,
+      "mutants": 17,
+      "kill_rate": 70.6,
+      "rejected": 0
+    },
+    {
+      "task_id": "discount",
+      "suite": "acceptance",
+      "tests": 19,
+      "valid": true,
+      "killed": 17,
+      "mutants": 17,
+      "kill_rate": 100.0,
+      "rejected": 0
+    },
+    {
+      "task_id": "energy_report",
+      "suite": "spec examples",
+      "tests": 3,
+      "valid": true,
+      "killed": 16,
+      "mutants": 27,
+      "kill_rate": 59.3,
+      "rejected": 0
+    },
+    {
+      "task_id": "energy_report",
+      "suite": "acceptance",
+      "tests": 22,
+      "valid": true,
+      "killed": 27,
+      "mutants": 27,
+      "kill_rate": 100.0,
+      "rejected": 0
+    },
+    {
+      "task_id": "error_log",
+      "suite": "spec examples",
+      "tests": 3,
+      "valid": true,
+      "killed": 4,
+      "mutants": 10,
+      "kill_rate": 40.0,
+      "rejected": 0
+    },
+    {
+      "task_id": "error_log",
+      "suite": "acceptance",
+      "tests": 22,
+      "valid": true,
+      "killed": 9,
+      "mutants": 10,
+      "kill_rate": 90.0,
+      "rejected": 0
+    },
+    {
+      "task_id": "firmware_version",
+      "suite": "spec examples",
+      "tests": 4,
+      "valid": true,
+      "killed": 12,
+      "mutants": 14,
+      "kill_rate": 85.7,
+      "rejected": 0
+    },
+    {
+      "task_id": "firmware_version",
+      "suite": "acceptance",
+      "tests": 33,
+      "valid": true,
+      "killed": 14,
+      "mutants": 14,
+      "kill_rate": 100.0,
+      "rejected": 0
+    },
+    {
+      "task_id": "hysteresis",
+      "suite": "spec examples",
+      "tests": 3,
+      "valid": true,
+      "killed": 2,
+      "mutants": 8,
+      "kill_rate": 25.0,
+      "rejected": 0
+    },
+    {
+      "task_id": "hysteresis",
+      "suite": "acceptance",
+      "tests": 18,
+      "valid": true,
+      "killed": 8,
+      "mutants": 8,
+      "kill_rate": 100.0,
+      "rejected": 0
+    },
+    {
+      "task_id": "moving_average",
+      "suite": "spec examples",
+      "tests": 3,
+      "valid": true,
+      "killed": 8,
+      "mutants": 15,
+      "kill_rate": 53.3,
+      "rejected": 0
+    },
+    {
+      "task_id": "moving_average",
+      "suite": "acceptance",
+      "tests": 18,
+      "valid": true,
+      "killed": 15,
+      "mutants": 15,
+      "kill_rate": 100.0,
+      "rejected": 0
+    },
+    {
+      "task_id": "parse_duration",
+      "suite": "spec examples",
+      "tests": 4,
+      "valid": true,
+      "killed": 12,
+      "mutants": 13,
+      "kill_rate": 92.3,
+      "rejected": 0
+    },
+    {
+      "task_id": "parse_duration",
+      "suite": "acceptance",
+      "tests": 31,
+      "valid": true,
+      "killed": 13,
+      "mutants": 13,
+      "kill_rate": 100.0,
+      "rejected": 0
+    },
+    {
+      "task_id": "run_length",
+      "suite": "spec examples",
+      "tests": 3,
+      "valid": true,
+      "killed": 15,
+      "mutants": 18,
+      "kill_rate": 83.3,
+      "rejected": 0
+    },
+    {
+      "task_id": "run_length",
+      "suite": "acceptance",
+      "tests": 31,
+      "valid": true,
+      "killed": 17,
+      "mutants": 18,
+      "kill_rate": 94.4,
+      "rejected": 0
+    },
+    {
+      "task_id": "sensor_csv",
+      "suite": "spec examples",
+      "tests": 3,
+      "valid": true,
+      "killed": 11,
+      "mutants": 16,
+      "kill_rate": 68.8,
+      "rejected": 0
+    },
+    {
+      "task_id": "sensor_csv",
+      "suite": "acceptance",
+      "tests": 26,
+      "valid": true,
+      "killed": 16,
+      "mutants": 16,
+      "kill_rate": 100.0,
+      "rejected": 0
+    },
+    {
+      "task_id": "service_date",
+      "suite": "spec examples",
+      "tests": 3,
+      "valid": true,
+      "killed": 8,
+      "mutants": 15,
+      "kill_rate": 53.3,
+      "rejected": 0
+    },
+    {
+      "task_id": "service_date",
+      "suite": "acceptance",
+      "tests": 19,
+      "valid": true,
+      "killed": 15,
+      "mutants": 15,
+      "kill_rate": 100.0,
+      "rejected": 0
+    },
+    {
+      "task_id": "temperature",
+      "suite": "spec examples",
+      "tests": 4,
+      "valid": true,
+      "killed": 5,
+      "mutants": 8,
+      "kill_rate": 62.5,
+      "rejected": 0
+    },
+    {
+      "task_id": "temperature",
+      "suite": "acceptance",
+      "tests": 19,
+      "valid": true,
+      "killed": 8,
+      "mutants": 8,
+      "kill_rate": 100.0,
+      "rejected": 0
+    },
+    {
+      "task_id": "washer_fsm",
+      "suite": "spec examples",
+      "tests": 3,
+      "valid": true,
+      "killed": 6,
+      "mutants": 11,
+      "kill_rate": 54.5,
+      "rejected": 0
+    },
+    {
+      "task_id": "washer_fsm",
+      "suite": "acceptance",
+      "tests": 25,
+      "valid": true,
+      "killed": 11,
+      "mutants": 11,
+      "kill_rate": 100.0,
+      "rejected": 0
+    }
+  ],
+  "totals": {
+    "spec examples": {
+      "killed": 141,
+      "mutants": 230,
+      "tests": 49,
+      "valid_suites": 15,
+      "suites": 15,
+      "kill_rate": 61.3
+    },
+    "acceptance": {
+      "killed": 225,
+      "mutants": 230,
+      "tests": 357,
+      "valid_suites": 15,
+      "suites": 15,
+      "kill_rate": 97.8
+    }
+  }
+}

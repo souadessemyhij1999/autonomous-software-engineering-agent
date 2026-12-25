@@ -96,6 +96,12 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("spec")
     _add_model_args(p)
 
+    p = sub.add_parser("eval-tests", help="grade the Test Designer by how many broken references its tests catch")
+    p.add_argument("--tasks", default="")
+    p.add_argument("--mutants", type=int, default=40, help="maximum mutants per task")
+    p.add_argument("--out", default="results/test_designer_eval.json")
+    _add_model_args(p)
+
     p = sub.add_parser("check-tasks", help="validate the benchmark tasks and the lock file")
     p.add_argument("--benchmark", default=None)
 
@@ -267,6 +273,28 @@ def cmd_design_tests(args) -> int:
     return EXIT_OK
 
 
+def cmd_eval_tests(args) -> int:
+    from .mutants import evaluate_test_designer
+
+    s = Style()
+    ids = [t.strip() for t in args.tasks.split(",") if t.strip()] or None
+    tasks = load_tasks(None, ids)
+    backend = None if args.backend == "mock" else _backend(args)
+    who = f"{backend.name}/{backend.model}" if backend else "spec examples only (no model)"
+    print(s.bold(f"Test Designer evaluation: {len(tasks)} tasks, up to {args.mutants} mutants each, {who}"))
+
+    def show(task_id: str, rows: list[dict]) -> None:
+        cells = "  ".join(f"{r['suite']}: {r['killed']}/{r['mutants']}" + ("" if r["valid"] else s.red(" (invalid)")) for r in rows)
+        print(f"  {task_id:<18} {cells}", flush=True)
+
+    result = evaluate_test_designer(tasks, LocalSandbox(), backend, args.mutants, args.out, on_task=show)
+    for name, t in result["totals"].items():
+        print(f"  {s.bold(name):<28} kill rate {t['kill_rate']:.1f} %  ({t['killed']}/{t['mutants']} mutants, "
+              f"{t['tests']} tests, {t['valid_suites']}/{t['suites']} suites pass on the reference)")
+    print(s.dim(f"Saved {args.out}"))
+    return EXIT_OK
+
+
 def cmd_check_tasks(args) -> int:
     s = Style()
     tasks = load_tasks(args.benchmark)
@@ -348,6 +376,7 @@ COMMANDS = {
     "bench": cmd_bench,
     "report": cmd_report,
     "design-tests": cmd_design_tests,
+    "eval-tests": cmd_eval_tests,
     "check-tasks": cmd_check_tasks,
     "lock": cmd_lock,
     "doctor": cmd_doctor,
@@ -355,6 +384,9 @@ COMMANDS = {
 
 
 def main(argv: list[str] | None = None) -> int:
+    for stream in (sys.stdout, sys.stderr):  # old Windows consoles cannot print the report's check marks
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="replace")
     args = build_parser().parse_args(argv)
     try:
         return COMMANDS[args.command](args)
