@@ -1,0 +1,80 @@
+{
+  "locked_on": "2026-12-26",
+  "tasks": {
+    "appliance_config": {
+      "spec": "1ce477f6567c0dddf94153e7ca9348a3bf37b119a2272632f1861b3c5bc0a2c6",
+      "acceptance_test": "70e0bb2ef801226a80b34b10071d7d0eaf1960aee6f3b2852d43fcb6b562b2c5",
+      "acceptance_count": 27
+    },
+    "cheapest_start": {
+      "spec": "0217486ba72f6e8717f0a490258dca2c5cc5ac7522a969dd32fea3242484c198",
+      "acceptance_test": "37a9553e8bb13ac5191ab3ed3b93fa40759afa1e19869189a72b9ef375995aa7",
+      "acceptance_count": 24
+    },
+    "debounce": {
+      "spec": "781b97bcd6119a4f1f55772b98ee38a18df4f2221dbe5ae0d09c19cbb575414b",
+      "acceptance_test": "8da732e6ba499bb730eab7c656da95934fc40956405565a9c966c3d0200577ff",
+      "acceptance_count": 20
+    },
+    "discount": {
+      "spec": "d85e8e401a98aa8ba8a6deedb3848773a5f973a3d998102c3c78b2389801f25b",
+      "acceptance_test": "1f65f9469dba856b3d30eff92e915077aae6eec7e176982524fe32f32c9973da",
+      "acceptance_count": 19
+    },
+    "energy_report": {
+      "spec": "dc97421c8042ab5b2be20d9a39df1f1d519b1e54cb7ce95ae026fc77afb5f536",
+      "acceptance_test": "caae13fc3b5657df984c5bd1c8a6e0b0fa15f9e57e2d23fccf523edf441a9e32",
+      "acceptance_count": 21
+    },
+    "error_log": {
+      "spec": "abbd5e7f5219a06ddf742f6fa54bc2aba0a71205e03f07a701c7706146129509",
+      "acceptance_test": "d9a76fed90052848364bf3b71a2043d29f2375cb2c0cf9b71c347a3a81065e6e",
+      "acceptance_count": 22
+    },
+    "firmware_version": {
+      "spec": "f878adf3cd0b89d952126a3068f66e03b6196c8ad37ad0040d09f6ab8a37ef99",
+      "acceptance_test": "24ea48faca44952c40d867fc5522c88335ca9074746bafa34173e0867855cfd9",
+      "acceptance_count": 33
+    },
+    "hysteresis": {
+      "spec": "fb82e3072d3508b48fbc779a599349d27a2495e4cdeb6bc00dacebd26fe8f142",
+      "acceptance_test": "5f35506564cbcaa503de24443c8a658dfb40441b6b39609129a56197cccb5163",
+      "acceptance_count": 18
+    },
+    "moving_average": {
+      "spec": "636419bfb36c55e75b66fc49756bb3c595252c4f5fb5ae13d26b0e2e0840eb5f",
+      "acceptance_test": "0ff8ffa3a6c0bbd4dc96b7057409346e1444e12ad7a40c000b9dd6724893a52f",
+      "acceptance_count": 18
+    },
+    "parse_duration": {
+      "spec": "55ce633e18e76f27c265716c47cd1c6adbb83b38a069a262bae67a66e35fd4c5",
+      "acceptance_test": "8dc25b8722353eb96a587ad5e36abbed051e11f34ac39ca7dd5ec736713047e5",
+      "acceptance_count": 31
+    },
+    "run_length": {
+      "spec": "2bd4133140ecab8d8faf36195cb8d93a98d7a19c484a85f36d3a08fb8b82d40d",
+      "acceptance_test": "c86c247f80d83c666b5b534e94ea46ebbb134c53ffc141e3293711fc1caeffbc",
+      "acceptance_count": 31
+    },
+    "sensor_csv": {
+      "spec": "86c88a0e21230a5808179dba28e86983661c0cd7536197f7c569ac2063c3d9a6",
+      "acceptance_test": "c7f07ac8a04d04fca19a43da65f39c09413deecda334fc5bc711a730b6129d5a",
+      "acceptance_count": 26
+    },
+    "service_date": {
+      "spec": "48e9956e0dbb6d08506524a83761442bce669a5d619e40f123a4006bb0b3b31d",
+      "acceptance_test": "904333781db4f227dc80ef92d096b0b7e5fb5207ce1188a867899d78bfee38eb",
+      "acceptance_count": 19
+    },
+    "temperature": {
+      "spec": "9effae8921676540d725a4c658292eaef15086b600c04e5c8faba0343812cebd",
+      "acceptance_test": "20192d8e9c12785eecb61f33bff36ce9fc007fd48f8a41d2bb91b7b2bf5cbab2",
+      "acceptance_count": 19
+    },
+    "washer_fsm": {
+      "spec": "661c462e5b43d19f5e54b66bac2277193d45f8ea78b67b2c596aaa5acbbe0da9",
+      "acceptance_test": "258a0642eed1366acb8dc8f118f64391e76d9fc6ba9f91b94a7f0dee5737f45e",
+      "acceptance_count": 25
+    }
+  }
+}
