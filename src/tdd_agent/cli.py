@@ -150,14 +150,18 @@ class LiveView:
         if kind == "plan":
             plan = data.get("plan") or {}
             n = len(plan.get("edge_cases", []))
-            print(f"  {s.blue('plan'):<22} {n} edge cases, functions: {', '.join(plan.get('functions', [])) or '?'}")
+            print(
+                f"  {s.blue('plan'.ljust(12))} {n} edge cases, functions: {', '.join(plan.get('functions', [])) or '?'}"
+            )
         elif kind == "tests":
             rej = f", {data['rejected']} rejected" if data["rejected"] else ""
-            print(f"  {s.blue('tests'):<22} {data['examples']} from spec examples + {data['generated']} generated{rej}")
+            print(
+                f"  {s.blue('tests'.ljust(12))} {data['examples']} from spec examples + {data['generated']} generated{rej}"
+            )
         elif kind == "code":
             label = f"attempt {data['attempt']}"
             what = f"{data['lines']} lines of code" if data["has_code"] else s.red("no code in reply")
-            print(f"  {s.bold(label):<22} {what}", end="", flush=True)
+            print(f"  {s.bold(label.ljust(12))} {what}", end="", flush=True)
         elif kind == "policy":
             print(f" -> {s.red('rejected by policy')}: {data['violations'][0]}")
         elif kind == "result":
@@ -170,8 +174,9 @@ class LiveView:
             extra = f" {s.dim('| own tests ' + data['supplemental'])}" if data.get("supplemental") else ""
             print(f" -> acceptance {verdict}{extra}")
         elif kind == "analysis" and data.get("category"):
-            reg = s.yellow(f", {data['regressions']} regressions") if data["regressions"] else ""
-            print(f"  {s.dim('analysis'):<22} {data['category'].replace('_', ' ')}{reg}")
+            n = data["regressions"]
+            reg = s.yellow(f", {n} regression{'s' if n != 1 else ''}") if n else ""
+            print(f"  {s.dim('analysis'.ljust(12))} {data['category'].replace('_', ' ')}{reg}")
         elif kind == "error":
             print(f"\n  {s.red('model error')}: {data['message']}")
 

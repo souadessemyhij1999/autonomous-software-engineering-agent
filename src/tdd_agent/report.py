@@ -139,7 +139,7 @@ _CSS = """
 *{box-sizing:border-box}body{margin:0;font:15px/1.5 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
 main{max-width:1040px;margin:0 auto;padding:32px 24px 64px}h1{font-size:28px;margin:0 0 4px}h2{font-size:19px;margin:36px 0 12px}
 .meta{color:var(--ink2);font-size:13px}.warn{background:#fff4ec;border-left:4px solid var(--orange);padding:10px 14px;margin:16px 0;font-size:14px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:20px}
 .card{background:#fff;border:1px solid var(--grid);border-radius:10px;padding:16px}.card .k{font-size:13px;color:var(--ink2)}
 .card .v{font-size:30px;font-weight:650;margin-top:2px}.card .s{font-size:12px;color:var(--ink2)}
 .bar{height:8px;background:var(--grid);border-radius:4px;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;border-radius:4px}

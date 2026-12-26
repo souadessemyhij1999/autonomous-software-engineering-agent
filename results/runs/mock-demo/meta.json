@@ -1,0 +1,55 @@
+{
+  "started": "2026-12-25T23:59:44+00:00",
+  "tool_version": "0.3.0",
+  "git_commit": "2a6eb55",
+  "prompt_version": "2026-12-a",
+  "model": {
+    "backend": "mock",
+    "model": "scripted",
+    "temperature": 0.0,
+    "seed": null
+  },
+  "sandbox": {
+    "kind": "local",
+    "timeout_s": 20.0
+  },
+  "workflows": [
+    "A: single pass",
+    "B: single agent + 3 repairs",
+    "C: specialised agents + tests + 3 repairs"
+  ],
+  "max_repairs": {
+    "A": 0,
+    "B": 3,
+    "C": 3
+  },
+  "repeats": 1,
+  "tasks": [
+    "appliance_config",
+    "cheapest_start",
+    "debounce",
+    "discount",
+    "energy_report",
+    "error_log",
+    "firmware_version",
+    "hysteresis",
+    "moving_average",
+    "parse_duration",
+    "run_length",
+    "sensor_csv",
+    "service_date",
+    "temperature",
+    "washer_fsm"
+  ],
+  "machine": {
+    "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "python": "3.13.18",
+    "cpu_count": 2
+  },
+  "pricing_usd_per_million_tokens": {
+    "input": 0.0,
+    "output": 0.0
+  }
+}
