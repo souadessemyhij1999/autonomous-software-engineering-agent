@@ -155,8 +155,8 @@ def workflow_results(run_dir: Path) -> list[Path]:
     import sys
 
     sys.path.insert(0, str(ROOT / "src"))
-    from tdd_agent.report import WORKFLOW_NAMES, is_mock, load_run
     from tdd_agent.metrics import workflow_order
+    from tdd_agent.report import WORKFLOW_NAMES, is_mock, load_run
 
     meta, _, summary = load_run(run_dir)
     if is_mock(meta):
@@ -179,7 +179,7 @@ def workflow_results(run_dir: Path) -> list[Path]:
         color=[ORANGE if k.startswith("C") else BLUE for k in keys],
         label="passed in the end",
     )
-    for x, a, b in zip(xs, first, final):
+    for x, a, b in zip(xs, first, final, strict=True):
         ax.text(x - 0.19, a + 1.5, f"{a:.0f}%", ha="center", fontsize=10, color=INK2)
         ax.text(x + 0.19, b + 1.5, f"{b:.0f}%", ha="center", fontsize=11, fontweight="bold")
     ax.set_xticks(list(xs), [WORKFLOW_NAMES.get(k, k).replace(": ", ":\n", 1) for k in keys], fontsize=10)
@@ -193,7 +193,7 @@ def workflow_results(run_dir: Path) -> list[Path]:
     _title(
         fig,
         f"Same 15 tasks, same tests: what repairs and specialised agents add ({model})",
-        f"{meta.get('repeats', 1)} repeat(s), temperature {meta['model'].get('temperature', 0)}. Starred workflows never see acceptance-test failures.",
+        f"{meta.get('repeats', 1)} repeat(s), temperature {meta['model'].get('temperature', 0)}. Held-out workflows never see acceptance-test failures.",
     )
     out = ASSETS / "workflow_results.png"
     fig.savefig(out, dpi=160)
@@ -220,7 +220,7 @@ def workflow_results(run_dir: Path) -> list[Path]:
                 edgecolor=BG,
                 linewidth=2,
             )
-            lefts = [a + b for a, b in zip(lefts, vals)]
+            lefts = [a + b for a, b in zip(lefts, vals, strict=True)]
         ax.set_yticks(range(len(keys)), [WORKFLOW_NAMES.get(k, k) for k in keys])
         ax.invert_yaxis()
         ax.set_xlabel("failed attempts")

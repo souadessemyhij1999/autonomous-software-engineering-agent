@@ -224,7 +224,7 @@ The repo is set up for working on it with Claude Code without weakening the benc
 
 - **The real-model comparison isn't in yet.** Everything above it is measured; the A/B/C table waits for the laptop run, and I won't fill it in by hand.
 - **One model, small benchmark.** 15 tasks is enough to compare workflows on one model, not to make general claims. Repeats help with noise, and the report shows the spread.
-- **Feeding acceptance failures back is a kind of leakage.** That's why held-out mode exists, and its numbers are reported separately (starred in charts).
+- **Feeding acceptance failures back is a kind of leakage.** That's why held-out mode exists, and its numbers are reported separately (labelled held-out).
 - **The local sandbox is not isolation.** It lets a solution write files on the host, use the raw `_socket` module, or reach `os.system` through object internals. The static policy catches those first, but for anything untrusted, use Docker.
 - **The static policy is not a security boundary.** Python is too dynamic; the policy exists to fail fast with a clear message. Docker is the boundary.
 - **A same-process attacker could, in theory, forge a test report.** The forged-report payload is caught by the test-count check and the policy, but a very determined solution that reproduced every test name could get further. The real fix would be an out-of-process oracle; it's on the list below.
