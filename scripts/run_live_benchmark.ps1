@@ -21,8 +21,10 @@ if ($Quick) {
     $out = "$out-quick"
 }
 $sandbox = "local"
-docker image inspect tdd-agent-runner:local *> $null
-if ($LASTEXITCODE -eq 0) { $sandbox = "docker" }
+if (Get-Command docker -ErrorAction SilentlyContinue) {  # without this check a missing Docker stops the script
+    docker image inspect tdd-agent-runner:local *> $null
+    if ($LASTEXITCODE -eq 0) { $sandbox = "docker" }
+}
 
 Write-Host "== 1/4 Checking Ollama, the model and the benchmark lock"
 tdd-agent doctor --model $Model
