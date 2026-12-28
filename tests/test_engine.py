@@ -144,3 +144,13 @@ def test_workflow_selection():
         get_workflows("B", max_repairs=11)
     with pytest.raises(ValueError):
         WORKFLOWS["B"].with_feedback("peek")
+
+
+def test_heldout_out_of_attempts_is_judged_by_the_acceptance_tests(spec, sandbox):
+    """Regression: a correct solution held back by a wrong generated test used to be recorded as failed."""
+    wrong_test = fenced("from solution import clamp\n\ndef test_r3_wrong():\n    assert clamp(4, 0, 10) == 5\n")
+    backend = ScriptedBackend(code=[fenced(GOOD)], tests=wrong_test)
+    result = solve(backend, sandbox, spec, C.with_feedback("heldout"))
+    assert len(result.attempts) == C.max_attempts  # its own (wrong) test never passes, so it keeps trying
+    assert all(a.category is None for a in result.attempts)
+    assert result.success and result.final_category is None

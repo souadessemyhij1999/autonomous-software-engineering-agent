@@ -316,7 +316,9 @@ class Engine:
             s.success = category is None
             return END
         if len(s.attempts) >= wf.max_attempts:
-            s.success = False
+            # Out of attempts: the verdict is still the acceptance tests on the last attempt,
+            # even if the agent's own (possibly wrong) tests disagree in held-out mode.
+            s.success = category is None
             return END
         return "generate"
 
