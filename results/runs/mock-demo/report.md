@@ -17,6 +17,7 @@
 | Solved | 4 | 14 | 5 | 14 | 6 |
 | Final success rate | 26.7 % | 93.3 % | 33.3 % | 93.3 % | 40.0 % |
 | First-attempt success | 26.7 % | 26.7 % | 26.7 % | 26.7 % | 26.7 % |
+| Acceptance tests passed (final attempts) | 93.6 % | 99.4 % | 95.5 % | 99.4 % | 96.4 % |
 | Solved only after repair | 0 | 10 | 1 | 10 | 2 |
 | Mean attempts per run | 1.00 | 1.93 | 1.07 | 1.93 | 1.13 |
 | Mean repairs when solved | 0.00 | 0.79 | 0.20 | 0.79 | 0.33 |

@@ -174,3 +174,38 @@ def test_llm_timeout_reaches_the_backend():
     assert make_backend("ollama").timeout_s == 900.0
     args = build_parser().parse_args(["bench", "--backend", "ollama", "--llm-timeout", "1200"])
     assert _backend(args).timeout_s == 1200.0
+
+
+def test_solved_is_recomputed_from_the_last_attempt():
+    from tdd_agent.metrics import solved
+
+    old_record = {"success": False, "error": "", "attempts": [{"category": "wrong_output"}, {"category": None}]}
+    assert solved(old_record)
+    assert not solved({"success": True, "error": "timed out", "attempts": [{"category": None}]})
+    assert not solved({"success": False, "error": "", "attempts": []})
+
+
+def test_tests_passed_rate_gives_partial_credit():
+    def run(passed, failed, expected=None):
+        acc = {"status": "ok", "passed": passed, "failed": failed, "expected": expected}
+        return {
+            "task_id": f"t{passed}",
+            "workflow": "B",
+            "architecture": "single",
+            "feedback_mode": "acceptance",
+            "success": failed == 0,
+            "error": "",
+            "attempts": [{"category": None if not failed else "wrong_output", "regressions": [], "acceptance": acc}],
+            "runtime_s": 1,
+            "llm_calls": 1,
+            "prompt_tokens": 1,
+            "completion_tokens": 1,
+            "first_attempt_success": failed == 0,
+            "final_category": None,
+        }
+
+    # 9 of 10 and 2 of 10 tests, plus a run that timed out before answering: 11 of 30
+    timeout = run(0, 0)
+    timeout["task_id"], timeout["attempts"], timeout["error"] = "t9", [], "timed out"
+    wf = summarize([run(9, 1), run(2, 8), timeout])["workflows"]["B"]
+    assert wf["tests_passed_rate"] == round(100 * 11 / 30, 1)

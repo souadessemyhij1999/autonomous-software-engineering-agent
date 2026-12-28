@@ -14,6 +14,7 @@ ROWS = [
     ("Solved", "solved", "{}"),
     ("Final success rate", "success_rate", "{:.1f} %"),
     ("First-attempt success", "first_attempt_rate", "{:.1f} %"),
+    ("Acceptance tests passed (final attempts)", "tests_passed_rate", "{:.1f} %"),
     ("Solved only after repair", "repaired_successes", "{}"),
     ("Mean attempts per run", "mean_attempts", "{:.2f}"),
     ("Mean repairs when solved", "mean_repairs_when_solved", "{:.2f}"),
