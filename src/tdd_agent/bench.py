@@ -59,17 +59,24 @@ def _key(task_id: str, workflow: str, feedback: str, repeat: int) -> str:
 
 
 def load_records(out_dir: Path) -> list[dict]:
+    """Every recorded run; when a run was retried after an error, only its latest record counts."""
     raw = out_dir / "raw.jsonl"
     if not raw.exists():
         return []
-    records = []
+    latest: dict[str, dict] = {}
     for line in raw.read_text(encoding="utf-8").splitlines():
-        if line.strip():
-            try:
-                records.append(json.loads(line))
-            except json.JSONDecodeError:
-                continue  # a line cut off by an interrupted run
-    return records
+        if not line.strip():
+            continue
+        try:
+            record = json.loads(line)
+        except json.JSONDecodeError:
+            continue  # a line cut off by an interrupted run
+        key = _key(
+            record["task_id"], record["workflow"], record.get("feedback_mode", "acceptance"), record.get("repeat", 1)
+        )
+        latest.pop(key, None)  # keep file order of the newest record
+        latest[key] = record
+    return list(latest.values())
 
 
 def evaluate_generated_tests(suite_source_files: dict[str, str], reference: str, sandbox: Sandbox) -> dict:
@@ -100,7 +107,12 @@ def run_benchmark(
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     counts = expected_counts(benchmark_dir)
-    done = {_key(r["task_id"], r["workflow"], r["feedback_mode"], r["repeat"]) for r in load_records(out)}
+    # A run that ended in a model error (timeout, Ollama down) is not done: retry it on resume.
+    done = {
+        _key(r["task_id"], r["workflow"], r["feedback_mode"], r["repeat"])
+        for r in load_records(out)
+        if not r.get("error")
+    }
     meta_path = out / "meta.json"
     if not meta_path.exists():
         meta = {

@@ -6,14 +6,21 @@ from .ollama import OllamaBackend
 
 
 def make_backend(
-    name: str, model: str = "", temperature: float = 0.0, seed: int | None = None, base_url: str | None = None
+    name: str,
+    model: str = "",
+    temperature: float = 0.0,
+    seed: int | None = None,
+    base_url: str | None = None,
+    timeout_s: float = 900.0,
 ) -> Backend:
+    """``timeout_s`` is per model reply; a laptop CPU can need several minutes for a long one."""
+    common = {"temperature": temperature, "seed": seed, "timeout_s": timeout_s}
     if name == "mock":
-        return MockBackend(temperature=temperature, seed=seed)
+        return MockBackend(**common)
     if name == "ollama":
-        return OllamaBackend(model=model or "qwen2.5-coder:7b", base_url=base_url, temperature=temperature, seed=seed)
+        return OllamaBackend(model=model or "qwen2.5-coder:7b", base_url=base_url, **common)
     if name == "anthropic":
-        return AnthropicBackend(model=model, temperature=temperature, seed=seed)
+        return AnthropicBackend(model=model, **common)
     raise ValueError(f"unknown backend: {name} (choose mock, ollama or anthropic)")
 
 

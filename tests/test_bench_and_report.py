@@ -138,3 +138,39 @@ def test_load_run_uses_stored_pricing(locked, sandbox, tmp_path):
     _, records, summary = load_run(out)
     expected = (records[0]["prompt_tokens"] * 3 + records[0]["completion_tokens"] * 15) / 1e6
     assert summary["workflows"]["B"]["estimated_cost_usd"] == round(expected, 4)
+
+
+class FlakyMock(MockBackend):
+    """Times out on every call until ``healthy`` is set, like an overloaded laptop."""
+
+    healthy = False
+
+    def complete(self, messages, ctx, *, json_mode=False):
+        from tdd_agent.llm import BackendError
+
+        if not self.healthy:
+            raise BackendError("cannot reach http://127.0.0.1:11434/api/chat: timed out")
+        return super().complete(messages, ctx, json_mode=json_mode)
+
+
+def test_runs_that_hit_a_model_error_are_retried_on_resume(locked, sandbox, tmp_path):
+    out = tmp_path / "run"
+    tasks = load_tasks(locked)
+    flaky = FlakyMock(script_dir=locked / "mock")
+    first = run_benchmark(tasks, get_workflows("B"), flaky, sandbox, out, benchmark_dir=locked)
+    assert first[0]["error"] and not first[0]["success"]
+    flaky.healthy = True
+    second = run_benchmark(tasks, get_workflows("B"), flaky, sandbox, out, benchmark_dir=locked)
+    assert len(second) == 1 and second[0]["success"]
+    records = load_records(out)
+    assert len(records) == 1 and records[0]["success"] and not records[0]["error"]
+    assert run_benchmark(tasks, get_workflows("B"), flaky, sandbox, out, benchmark_dir=locked) == []
+
+
+def test_llm_timeout_reaches_the_backend():
+    from tdd_agent.cli import _backend, build_parser
+    from tdd_agent.llm import make_backend
+
+    assert make_backend("ollama").timeout_s == 900.0
+    args = build_parser().parse_args(["bench", "--backend", "ollama", "--llm-timeout", "1200"])
+    assert _backend(args).timeout_s == 1200.0

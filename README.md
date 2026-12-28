@@ -167,7 +167,7 @@ python -m pytest -q -m docker && tdd-agent redteam --docker
 | Command | What it does |
 |---|---|
 | `tdd-agent solve <task or spec.md>` | One task with live output; `--workflow A/B/C`, `--feedback heldout`, `--save DIR` |
-| `tdd-agent bench` | Workflows over the benchmark; resumable, `--repeats N`, `--price-in/--price-out` for cost |
+| `tdd-agent bench` | Workflows over the benchmark; resumable (runs that hit a model error are retried), `--repeats N`, `--llm-timeout`, `--price-in/--price-out` |
 | `tdd-agent report <run>` | Rebuilds `report.md`, `report.html` and `summary.json` |
 | `tdd-agent design-tests <spec.md>` | Prints the Test Designer's tests |
 | `tdd-agent eval-tests` | Mutation-grades the Test Designer (with `--backend ollama` for model tests) |

@@ -58,6 +58,7 @@ def _add_model_args(p: argparse.ArgumentParser) -> None:
     p.add_argument("--temperature", type=float, default=0.0)
     p.add_argument("--seed", type=int, default=None)
     p.add_argument("--ollama-url", default=None, help="default http://127.0.0.1:11434 or $OLLAMA_HOST")
+    p.add_argument("--llm-timeout", type=float, default=900.0, help="seconds to wait for one model reply (default 900)")
     p.add_argument("--sandbox", choices=["local", "docker"], default="local")
     p.add_argument("--timeout", type=float, default=None, help="seconds per sandboxed test run")
 
@@ -126,6 +127,7 @@ def _backend(args):
         temperature=args.temperature,
         seed=args.seed,
         base_url=getattr(args, "ollama_url", None),
+        timeout_s=getattr(args, "llm_timeout", 900.0),
     )
 
 
