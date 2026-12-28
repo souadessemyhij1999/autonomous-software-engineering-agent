@@ -1,0 +1,61 @@
+{
+  "started": "2026-12-28T11:01:44+00:00",
+  "tool_version": "0.3.0",
+  "git_commit": "unknown",
+  "prompt_version": "2026-12-a",
+  "model": {
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "temperature": 0.0,
+    "seed": null,
+    "base_url": "http://127.0.0.1:11434",
+    "num_ctx": 8192,
+    "ollama_version": "0.40.26",
+    "digest": "dae161e27b0e",
+    "parameter_size": "7.6B",
+    "quantization": "Q4_K_M"
+  },
+  "sandbox": {
+    "kind": "local",
+    "timeout_s": 20.0
+  },
+  "workflows": [
+    "A: single pass",
+    "B: single agent + 3 repairs",
+    "C: specialised agents + tests + 3 repairs"
+  ],
+  "max_repairs": {
+    "A": 0,
+    "B": 3,
+    "C": 3
+  },
+  "repeats": 1,
+  "tasks": [
+    "appliance_config",
+    "cheapest_start",
+    "debounce",
+    "discount",
+    "energy_report",
+    "error_log",
+    "firmware_version",
+    "hysteresis",
+    "moving_average",
+    "parse_duration",
+    "run_length",
+    "sensor_csv",
+    "service_date",
+    "temperature",
+    "washer_fsm"
+  ],
+  "machine": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "python": "3.12.10",
+    "cpu_count": 8
+  },
+  "pricing_usd_per_million_tokens": {
+    "input": 0.0,
+    "output": 0.0
+  }
+}

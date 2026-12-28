@@ -1,0 +1,439 @@
+{
+  "workflows": {
+    "A": {
+      "label": "A",
+      "architecture": "single",
+      "runs": 5,
+      "tasks": 5,
+      "solved": 1,
+      "success_rate": 20.0,
+      "tests_passed_rate": 62.9,
+      "first_attempt_rate": 20.0,
+      "mean_attempts": 1.0,
+      "mean_repairs_when_solved": 0.0,
+      "repaired_successes": 0,
+      "mean_runtime_s": 98.484,
+      "median_runtime_s": 90.968,
+      "mean_llm_calls": 1.0,
+      "total_tokens": 3651,
+      "tokens_per_run": 730,
+      "tokens_per_success": 3651,
+      "tokens_estimated": false,
+      "estimated_cost_usd": 0.0,
+      "cost_per_success_usd": 0.0,
+      "repair_attempts": 0,
+      "regression_rate": 0.0,
+      "final_failures": {
+        "unexpected_exception": 2,
+        "missing_exception": 1,
+        "wrong_output": 1
+      },
+      "attempt_failures": {
+        "unexpected_exception": 2,
+        "missing_exception": 1,
+        "wrong_output": 1
+      },
+      "success_rate_by_repeat": [
+        20.0
+      ],
+      "success_rate_stdev": 0.0,
+      "generated_tests": 0,
+      "generated_test_precision": null
+    },
+    "B": {
+      "label": "B",
+      "architecture": "single",
+      "runs": 5,
+      "tasks": 5,
+      "solved": 1,
+      "success_rate": 20.0,
+      "tests_passed_rate": 75.9,
+      "first_attempt_rate": 20.0,
+      "mean_attempts": 3.4,
+      "mean_repairs_when_solved": 0.0,
+      "repaired_successes": 0,
+      "mean_runtime_s": 460.481,
+      "median_runtime_s": 494.891,
+      "mean_llm_calls": 3.4,
+      "total_tokens": 21551,
+      "tokens_per_run": 4310,
+      "tokens_per_success": 21551,
+      "tokens_estimated": false,
+      "estimated_cost_usd": 0.0,
+      "cost_per_success_usd": 0.0,
+      "repair_attempts": 12,
+      "regression_rate": 0.0,
+      "final_failures": {
+        "wrong_output": 2,
+        "unexpected_exception": 2
+      },
+      "attempt_failures": {
+        "unexpected_exception": 9,
+        "wrong_output": 7
+      },
+      "success_rate_by_repeat": [
+        20.0
+      ],
+      "success_rate_stdev": 0.0,
+      "generated_tests": 0,
+      "generated_test_precision": null
+    },
+    "B*": {
+      "label": "B (held-out)",
+      "architecture": "single",
+      "runs": 5,
+      "tasks": 5,
+      "solved": 1,
+      "success_rate": 20.0,
+      "tests_passed_rate": 68.1,
+      "first_attempt_rate": 20.0,
+      "mean_attempts": 1.8,
+      "mean_repairs_when_solved": 0.0,
+      "repaired_successes": 0,
+      "mean_runtime_s": 212.056,
+      "median_runtime_s": 215.469,
+      "mean_llm_calls": 1.8,
+      "total_tokens": 8206,
+      "tokens_per_run": 1641,
+      "tokens_per_success": 8206,
+      "tokens_estimated": false,
+      "estimated_cost_usd": 0.0,
+      "cost_per_success_usd": 0.0,
+      "repair_attempts": 5,
+      "regression_rate": 0.0,
+      "final_failures": {
+        "unexpected_exception": 2,
+        "missing_exception": 1,
+        "model_error": 1
+      },
+      "attempt_failures": {
+        "unexpected_exception": 6,
+        "wrong_output": 1,
+        "missing_exception": 1
+      },
+      "success_rate_by_repeat": [
+        20.0
+      ],
+      "success_rate_stdev": 0.0,
+      "generated_tests": 0,
+      "generated_test_precision": null
+    },
+    "C": {
+      "label": "C",
+      "architecture": "specialised",
+      "runs": 5,
+      "tasks": 5,
+      "solved": 0,
+      "success_rate": 0.0,
+      "tests_passed_rate": 75.9,
+      "first_attempt_rate": 0.0,
+      "mean_attempts": 4.0,
+      "mean_repairs_when_solved": 0.0,
+      "repaired_successes": 0,
+      "mean_runtime_s": 879.575,
+      "median_runtime_s": 891.454,
+      "mean_llm_calls": 6.0,
+      "total_tokens": 40241,
+      "tokens_per_run": 8048,
+      "tokens_per_success": null,
+      "tokens_estimated": false,
+      "estimated_cost_usd": 0.0,
+      "cost_per_success_usd": null,
+      "repair_attempts": 15,
+      "regression_rate": 6.7,
+      "final_failures": {
+        "missing_exception": 2,
+        "unexpected_exception": 2,
+        "wrong_output": 1
+      },
+      "attempt_failures": {
+        "unexpected_exception": 10,
+        "wrong_output": 5,
+        "missing_exception": 5
+      },
+      "success_rate_by_repeat": [
+        0.0
+      ],
+      "success_rate_stdev": 0.0,
+      "generated_tests": 43,
+      "generated_test_precision": 44.2
+    },
+    "C*": {
+      "label": "C (held-out)",
+      "architecture": "specialised",
+      "runs": 5,
+      "tasks": 5,
+      "solved": 1,
+      "success_rate": 20.0,
+      "tests_passed_rate": 81.9,
+      "first_attempt_rate": 0.0,
+      "mean_attempts": 2.8,
+      "mean_repairs_when_solved": 3.0,
+      "repaired_successes": 1,
+      "mean_runtime_s": 11354.731,
+      "median_runtime_s": 641.0,
+      "mean_llm_calls": 4.4,
+      "total_tokens": 22499,
+      "tokens_per_run": 4500,
+      "tokens_per_success": 22499,
+      "tokens_estimated": false,
+      "estimated_cost_usd": 0.0,
+      "cost_per_success_usd": 0.0,
+      "repair_attempts": 9,
+      "regression_rate": 11.1,
+      "final_failures": {
+        "unexpected_exception": 2,
+        "missing_exception": 1,
+        "wrong_output": 1
+      },
+      "attempt_failures": {
+        "unexpected_exception": 7,
+        "missing_exception": 4,
+        "wrong_output": 2
+      },
+      "success_rate_by_repeat": [
+        20.0
+      ],
+      "success_rate_stdev": 0.0,
+      "generated_tests": 27,
+      "generated_test_precision": 44.4
+    }
+  },
+  "tasks": {
+    "discount": {
+      "A": {
+        "solved": 0,
+        "runs": 1,
+        "mean_attempts": 1.0,
+        "difficulty": "medium",
+        "final": [
+          "unexpected_exception"
+        ]
+      },
+      "B": {
+        "solved": 0,
+        "runs": 1,
+        "mean_attempts": 4.0,
+        "difficulty": "medium",
+        "final": [
+          "wrong_output"
+        ]
+      },
+      "C": {
+        "solved": 0,
+        "runs": 1,
+        "mean_attempts": 4.0,
+        "difficulty": "medium",
+        "final": [
+          "missing_exception"
+        ]
+      },
+      "B*": {
+        "solved": 0,
+        "runs": 1,
+        "mean_attempts": 3.0,
+        "difficulty": "medium",
+        "final": [
+          "missing_exception"
+        ]
+      },
+      "C*": {
+        "solved": 0,
+        "runs": 1,
+        "mean_attempts": 4.0,
+        "difficulty": "medium",
+        "final": [
+          "missing_exception"
+        ]
+      }
+    },
+    "error_log": {
+      "A": {
+        "solved": 0,
+        "runs": 1,
+        "mean_attempts": 1.0,
+        "difficulty": "easy",
+        "final": [
+          "missing_exception"
+        ]
+      },
+      "B": {
+        "solved": 0,
+        "runs": 1,
+        "mean_attempts": 4.0,
+        "difficulty": "easy",
+        "final": [
+          "unexpected_exception"
+        ]
+      },
+      "C": {
+        "solved": 0,
+        "runs": 1,
+        "mean_attempts": 4.0,
+        "difficulty": "easy",
+        "final": [
+          "unexpected_exception"
+        ]
+      },
+      "B*": {
+        "solved": 0,
+        "runs": 1,
+        "mean_attempts": 1.0,
+        "difficulty": "easy",
+        "final": [
+          "unexpected_exception"
+        ]
+      },
+      "C*": {
+        "solved": 0,
+        "runs": 1,
+        "mean_attempts": 1.0,
+        "difficulty": "easy",
+        "final": [
+          "unexpected_exception"
+        ]
+      }
+    },
+    "parse_duration": {
+      "A": {
+        "solved": 0,
+        "runs": 1,
+        "mean_attempts": 1.0,
+        "difficulty": "medium",
+        "final": [
+          "unexpected_exception"
+        ]
+      },
+      "B": {
+        "solved": 0,
+        "runs": 1,
+        "mean_attempts": 4.0,
+        "difficulty": "medium",
+        "final": [
+          "unexpected_exception"
+        ]
+      },
+      "C": {
+        "solved": 0,
+        "runs": 1,
+        "mean_attempts": 4.0,
+        "difficulty": "medium",
+        "final": [
+          "unexpected_exception"
+        ]
+      },
+      "B*": {
+        "solved": 0,
+        "runs": 1,
+        "mean_attempts": 4.0,
+        "difficulty": "medium",
+        "final": [
+          "unexpected_exception"
+        ]
+      },
+      "C*": {
+        "solved": 0,
+        "runs": 1,
+        "mean_attempts": 4.0,
+        "difficulty": "medium",
+        "final": [
+          "unexpected_exception"
+        ]
+      }
+    },
+    "temperature": {
+      "A": {
+        "solved": 1,
+        "runs": 1,
+        "mean_attempts": 1.0,
+        "difficulty": "easy",
+        "final": [
+          null
+        ]
+      },
+      "B": {
+        "solved": 1,
+        "runs": 1,
+        "mean_attempts": 1.0,
+        "difficulty": "easy",
+        "final": [
+          null
+        ]
+      },
+      "C": {
+        "solved": 0,
+        "runs": 1,
+        "mean_attempts": 4.0,
+        "difficulty": "easy",
+        "final": [
+          "missing_exception"
+        ]
+      },
+      "B*": {
+        "solved": 1,
+        "runs": 1,
+        "mean_attempts": 1.0,
+        "difficulty": "easy",
+        "final": [
+          null
+        ]
+      },
+      "C*": {
+        "solved": 1,
+        "runs": 1,
+        "mean_attempts": 4.0,
+        "difficulty": "easy",
+        "final": [
+          null
+        ]
+      }
+    },
+    "washer_fsm": {
+      "A": {
+        "solved": 0,
+        "runs": 1,
+        "mean_attempts": 1.0,
+        "difficulty": "hard",
+        "final": [
+          "wrong_output"
+        ]
+      },
+      "B": {
+        "solved": 0,
+        "runs": 1,
+        "mean_attempts": 4.0,
+        "difficulty": "hard",
+        "final": [
+          "wrong_output"
+        ]
+      },
+      "C": {
+        "solved": 0,
+        "runs": 1,
+        "mean_attempts": 4.0,
+        "difficulty": "hard",
+        "final": [
+          "wrong_output"
+        ]
+      },
+      "B*": {
+        "solved": 0,
+        "runs": 1,
+        "mean_attempts": 0.0,
+        "difficulty": "hard",
+        "final": [
+          "model_error"
+        ]
+      },
+      "C*": {
+        "solved": 0,
+        "runs": 1,
+        "mean_attempts": 1.0,
+        "difficulty": "hard",
+        "final": [
+          "wrong_output"
+        ]
+      }
+    }
+  }
+}

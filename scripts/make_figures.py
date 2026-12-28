@@ -139,7 +139,7 @@ def mutation_kill(path: Path = ROOT / "results" / "test_designer_eval.json") -> 
             va="top",
         )
     model = data.get("model")
-    who = f"model tests by {model['model']}" if model else "model-written tests are added by the laptop run"
+    who = f"model tests by {model['model']}" if model else "model-written tests were not mutation-graded"
     _title(
         fig,
         "How many deliberately broken solutions does each test suite catch?",
@@ -192,7 +192,7 @@ def workflow_results(run_dir: Path) -> list[Path]:
     ax.legend(frameon=False, loc="upper left")
     _title(
         fig,
-        f"Same 15 tasks, same tests: what repairs and specialised agents add ({model})",
+        f"Same {len(meta.get('tasks', []))} tasks, same tests: {model} on a laptop CPU",
         f"{meta.get('repeats', 1)} repeat(s), temperature {meta['model'].get('temperature', 0)}. Held-out workflows never see acceptance-test failures.",
     )
     out = ASSETS / "workflow_results.png"
@@ -207,7 +207,7 @@ def workflow_results(run_dir: Path) -> list[Path]:
     if cats:
         palette = [BLUE, ORANGE, "#7b61c9", "#1a9e9e", "#b5651d", GREY, "#c0458a", "#4d7c0f", CRITICAL, INK2]
         fig = plt.figure(figsize=(11, 4.8))
-        ax = fig.add_axes([0.2, 0.14, 0.62, 0.66])
+        ax = fig.add_axes([0.2, 0.14, 0.56, 0.66])
         lefts = [0] * len(keys)
         for i, c in enumerate(cats[:10]):
             vals = [wfs[k]["attempt_failures"].get(c, 0) for k in keys]
@@ -235,6 +235,70 @@ def workflow_results(run_dir: Path) -> list[Path]:
     return outs
 
 
+def repair_outcomes(run_dir: Path) -> Path:
+    """What each repair actually did: resent the same code, or changed it for better, same or worse."""
+    import sys
+
+    sys.path.insert(0, str(ROOT / "src"))
+    from tdd_agent.bench import load_records
+    from tdd_agent.report import WORKFLOW_NAMES
+
+    kinds = [
+        "identical code resent",
+        "changed, fewer tests passing",
+        "changed, no change in tests",
+        "changed, more tests passing",
+    ]
+    colors = [GREY, CRITICAL, "#c9a227", GOOD]
+    counts = {"B": [0, 0, 0, 0], "C": [0, 0, 0, 0]}
+    for r in load_records(run_dir):
+        if r["workflow"] not in counts or r.get("feedback_mode") != "acceptance":
+            continue
+        atts = r["attempts"]
+        for prev, cur in zip(atts, atts[1:], strict=False):  # consecutive pairs
+            passed = lambda a: a["acceptance"]["passed"] if a.get("acceptance") else 0  # noqa: E731
+            if cur["code"] == prev["code"]:
+                k = 0
+            elif passed(cur) < passed(prev):
+                k = 1
+            elif passed(cur) == passed(prev):
+                k = 2
+            else:
+                k = 3
+            counts[r["workflow"]][k] += 1
+    fig = plt.figure(figsize=(11, 3.9))
+    ax = fig.add_axes([0.2, 0.2, 0.55, 0.52])
+    for row, wf in enumerate(["B", "C"]):
+        left = 0
+        total = sum(counts[wf])
+        for k, value in enumerate(counts[wf]):
+            if value:
+                ax.barh(row, value, left=left, color=colors[k], edgecolor=BG, linewidth=2)
+                if value / total > 0.06:
+                    ax.text(
+                        left + value / 2, row, str(value), ha="center", va="center", color="white", fontweight="bold"
+                    )
+            left += value
+    ax.set_yticks([0, 1], [WORKFLOW_NAMES["B"], WORKFLOW_NAMES["C"]])
+    ax.invert_yaxis()
+    ax.set_xlabel("repair attempts")
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+    handles = [plt.Rectangle((0, 0), 1, 1, color=c) for c in colors]
+    ax.legend(handles, kinds, frameon=False, bbox_to_anchor=(1.01, 1), loc="upper left", fontsize=9.5)
+    all_repairs = sum(sum(v) for v in counts.values())
+    same = counts["B"][0] + counts["C"][0]
+    _title(
+        fig,
+        "What the repairs actually did",
+        f"{same} of {all_repairs} repair attempts sent back byte-identical code, despite feedback quoting the failed requirement.",
+    )
+    out = ASSETS / "repair_outcomes.png"
+    fig.savefig(out, dpi=160)
+    plt.close(fig)
+    return out
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--run", help="a real-model run folder to chart")
@@ -243,6 +307,7 @@ def main() -> None:
     made = [security_matrix(), mutation_kill()]
     if args.run:
         made += workflow_results(Path(args.run))
+        made.append(repair_outcomes(Path(args.run)))
     for path in made:
         print(f"wrote {path.relative_to(ROOT)}")
 

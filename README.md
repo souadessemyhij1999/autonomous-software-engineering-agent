@@ -2,8 +2,8 @@
 
 [![CI](https://github.com/souadessemyhij1999/autonomous-software-engineering-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/souadessemyhij1999/autonomous-software-engineering-agent/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%20to%203.13-257de0)
-![Tests](https://img.shields.io/badge/tests-204%20passing-0aac23)
-![Coverage](https://img.shields.io/badge/branch%20coverage-96%25-0aac23)
+![Tests](https://img.shields.io/badge/tests-209%20passing-0aac23)
+![Coverage](https://img.shields.io/badge/branch%20coverage-95%25-0aac23)
 
 A coding agent that reads a Markdown spec, writes Python, runs hidden acceptance tests in a sandbox and repairs its own code from the failures. It comes with a 15-task benchmark that compares a single LLM call, a single agent with repairs, and a team of specialised agents, on the same tasks and the same tests.
 
@@ -101,38 +101,76 @@ Every task has:
 
 ## Results
 
-### What the numbers say so far
+### A real model on the benchmark
+
+`qwen2.5-coder:7b` (7.6B parameters, Q4_K_M) through Ollama 0.40.26 at temperature 0, on a Windows laptop CPU (Intel, 8 threads), local sandbox, one repeat. 161 model calls, 209,199 tokens, 7.4 hours, $0. Raw runs, reports and metadata are in [`results/runs/ollama-qwen2.5-coder-7b/`](results/runs/ollama-qwen2.5-coder-7b/).
+
+| Metric | A: single pass | B: single agent + repairs | C: specialised agents |
+|---|---:|---:|---:|
+| Tasks fully solved | 2 of 15 (13.3 %) | 1 of 15 (6.7 %) | 0 of 15 |
+| **Acceptance tests passed** (final attempts) | 66.4 % | 78.2 % | **80.7 %** |
+| Mean model calls per task | 1.0 | 3.8 | 5.9 |
+| Median runtime per task | 99 s | 528 s | 861 s |
+| Tokens per task | 780 | 4,830 | 8,336 |
+| Repairs that resent identical code | n/a | 25 of 42 | 37 of 45 |
+| Regression rate (repairs that broke a passing test) | n/a | 4.8 % | 6.7 % |
+| Test Designer tests that were actually correct | n/a | n/a | 46.7 % (49 of 105) |
+
+![Tasks solved per workflow](assets/workflow_results.png)
+
+What I take from it:
+
+- **Full solves are rare, near misses are common.** The spec traps (`True` is an `int`, half-up rounding, `datetime` being a `date`) catch a 7B model almost every time. But by tests passed, repairs and specialised agents clearly help: 66 % for a single pass, 78 % with repairs, 81 % with specialised agents. Under B, 9 of the 14 unsolved tasks ended within 4 failing tests of a pass.
+- **The repair loop mostly didn't repair.** 62 of 87 repair attempts sent back byte-identical code, even though the feedback quoted the failing assertion and the requirement it belongs to. At temperature 0 this model just repeats itself. When it did change its code, it usually improved (11 of 25 changes passed more tests, only 2 passed fewer), but across both runs exactly one repair turned a failing task into a passing one.
+- **Specialised agents score the most tests but solve nothing.** Fewer than half of the Test Designer's tests were correct, so the coder was partly optimising against wrong tests. `temperature` is the clearest case: A and B passed it first time, C never did.
+- **Even greedy decoding isn't reproducible.** A and B send the same first prompt, yet `sensor_csv` passed under A and failed under B. One repeat is enough to see big effects, not small ones.
+
+![What the repairs actually did](assets/repair_outcomes.png)
+
+<details>
+<summary>Per task: acceptance tests passed by the final attempt (✓ = solved)</summary>
+
+| Task | A | B | C |
+|---|---:|---:|---:|
+| appliance_config | 23/29 | 27/29 | 27/29 |
+| cheapest_start | 12/25 | 12/25 | 19/25 |
+| debounce | 17/20 | 17/20 | 17/20 |
+| discount | 3/19 | 15/19 | 15/19 |
+| energy_report | 6/22 | 16/22 | 16/22 |
+| error_log | 18/22 | 18/22 | 18/22 |
+| firmware_version | 22/33 | 32/33 | 27/33 |
+| hysteresis | 16/18 | 16/18 | 14/18 |
+| moving_average | 16/18 | 16/18 | 16/18 |
+| parse_duration | 27/31 | 27/31 | 25/31 |
+| run_length | 14/31 | 18/31 | 25/31 |
+| sensor_csv | ✓ 26/26 | 25/26 | 25/26 |
+| service_date | 14/19 | 14/19 | 14/19 |
+| temperature | ✓ 19/19 | ✓ 19/19 | 17/19 |
+| washer_fsm | 4/25 | 7/25 | 13/25 |
+
+</details>
+
+**Held out** (5-task run in [`results/runs/ollama-qwen2.5-coder-7b-quick/`](results/runs/ollama-qwen2.5-coder-7b-quick/)): with no acceptance-test feedback at all, B and C each solved 1 of 5 tasks (with feedback on the same 5: B solved 1, C none). The one success that came from a repair was here: specialised agents fixed `temperature` on their fourth attempt. One held-out run hit an old 5-minute model timeout and counts as 0.
+
+### Is the benchmark itself any good?
 
 | Measured | Result |
 |---|---|
 | Acceptance tests catch broken references | **97.8 %** (225 of 230 mutants, the other 5 are equivalent) |
 | Spec-example tests catch broken references | **61.3 %** (141 of 230) |
+| Model's final answers reproduce on Linux | 45 of 45 give the same test results as on the Windows laptop |
 | Hostile solutions stopped by the full pipeline | **24 of 24** runs (12 payloads, local and Docker) |
 | Hostile solutions stopped by the local sandbox alone | 9 of 12 |
 | Hostile solutions stopped by the Docker sandbox alone | 12 of 12 |
-| Unit and integration tests | 204 passing, 96 % branch coverage, Python 3.10 to 3.13 |
+| Unit and integration tests | 209 passing, 95 % branch coverage, Python 3.10 to 3.13 |
 
 ![Mutation scores per task: spec examples vs acceptance tests](assets/mutation_kill.png)
 
-The gap between 61 % and 98 % is the whole argument for a Test Designer: tests built only from the visible examples miss over a third of realistic bugs. Whether a model-written suite closes that gap is exactly what the real-model run measures (it adds a "model tests" bar to this chart).
+The gap between 61 % and 98 % is the argument for a Test Designer: tests built only from the visible examples miss over a third of realistic bugs. With this 7B model, though, only 47 % of the model-written tests were correct, so on a small model the Test Designer adds noise as well as coverage.
 
 ![Security matrix: twelve payloads against each layer](assets/security_matrix.png)
 
 No single layer is enough. The static policy can't stop a memory bomb or an infinite loop, because those are ordinary Python. The local sandbox can't stop a direct file write, the raw `_socket` module or a walk through object internals to `os.system`, because it isn't real isolation. Together they stop everything, and Docker on its own contains all twelve.
-
-### Workflow comparison with a real model
-
-| Metric | A: single pass | B: single agent + repairs | C: specialised agents |
-|---|---:|---:|---:|
-| Tasks attempted | 15 | 15 | 15 |
-| Final success rate | *pending* | *pending* | *pending* |
-| First-attempt success | *pending* | *pending* | *pending* |
-| Mean attempts | *pending* | *pending* | *pending* |
-| Median runtime per task | *pending* | *pending* | *pending* |
-| Tokens per solved task | *pending* | *pending* | *pending* |
-| Regression rate | *pending* | *pending* | *pending* |
-
-I haven't filled this in yet and I'm not going to guess. The run uses a local model (`qwen2.5-coder:7b` through Ollama) on my laptop, with one command (see [Running the real-model benchmark](#running-the-real-model-benchmark)). The full pipeline, including the Ollama client, token counting and reports, is already tested end to end against a fake Ollama server in CI.
 
 <details>
 <summary>The mock run (plumbing check, not a result)</summary>
@@ -150,7 +188,7 @@ cd autonomous-software-engineering-agent
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\Activate.ps1
 pip install -e ".[dev]"
 
-python -m pytest -q -m "not docker"                    # 200 tests, about a minute
+python -m pytest -q -m "not docker"                    # 205 tests, about a minute
 tdd-agent check-tasks                                  # every task traced, valid and locked
 tdd-agent solve benchmark/tasks/sensor_csv             # watch the loop, offline
 tdd-agent bench --out results/runs/try                 # all 15 tasks, A/B/C, writes report.html
@@ -185,7 +223,7 @@ ollama pull qwen2.5-coder:7b
 .\scripts\run_live_benchmark.ps1                       # Windows
 ```
 
-The script checks the setup, runs A, B and C, runs B and C held out, grades the model's tests with mutants, and bundles everything into one zip. It's resumable: stop it with Ctrl+C and start it again. `QUICK=1` (or `-Quick`) runs five tasks first, which is a good idea on a slower laptop. Claude also works: set `ANTHROPIC_API_KEY` and pass `--backend anthropic --model <model id>`.
+The script checks the setup, runs A, B and C, runs B and C held out, grades the model's tests with mutants, and bundles everything into one zip. It's resumable: stop it with Ctrl+C and start it again, and runs that hit a model timeout are redone. On a laptop CPU the full A/B/C run took 7.4 hours, so `QUICK=1` is worth trying first. `QUICK=1` (or `-Quick`) runs five tasks. Claude also works: set `ANTHROPIC_API_KEY` and pass `--backend anthropic --model <model id>`.
 
 ## Design decisions
 
@@ -222,7 +260,8 @@ The repo is set up for working on it with Claude Code without weakening the benc
 
 ## Limitations and failure cases
 
-- **The real-model comparison isn't in yet.** Everything above it is measured; the A/B/C table waits for the laptop run, and I won't fill it in by hand.
+- **One small model, one repeat, a laptop CPU.** The comparison shows big effects for a 7B model; it says little about larger models, where a more accurate Test Designer could change the picture for workflow C.
+- **The model-written tests were not mutation-graded.** Their correctness was measured (47 %), but the step that grades how many broken references they catch (`tdd-agent eval-tests --backend ollama`) wasn't run.
 - **One model, small benchmark.** 15 tasks is enough to compare workflows on one model, not to make general claims. Repeats help with noise, and the report shows the spread.
 - **Feeding acceptance failures back is a kind of leakage.** That's why held-out mode exists, and its numbers are reported separately (labelled held-out).
 - **The local sandbox is not isolation.** It lets a solution write files on the host, use the raw `_socket` module, or reach `os.system` through object internals. The static policy catches those first, but for anything untrusted, use Docker.
@@ -233,18 +272,19 @@ The repo is set up for working on it with Claude Code without weakening the benc
 
 ## What I'd do next
 
-1. Run the laptop benchmark with 3 repeats and publish the A/B/C comparison (and model tests on the mutation chart).
-2. Compare two model sizes (3B vs 7B) to see whether specialised agents help smaller models more.
-3. An out-of-process test oracle, so a solution can never touch the process that writes the report.
-4. Tasks that modify an existing multi-file codebase, which is much closer to real engineering work.
-5. Optional Project 04 from my plan: the same loop for embedded C++ controllers with GoogleTest.
+1. Make repairs actually repair: detect resent code and retry at a higher temperature, or show the model its previous attempts so it can't loop.
+2. Filter the Test Designer's tests before the coder sees them, e.g. drop tests that contradict the spec examples or each other.
+3. Run 3 repeats with a larger model (14B locally, or Claude through `--backend anthropic`) to see whether specialised agents pay off once the Test Designer is accurate.
+4. An out-of-process test oracle, so a solution can never touch the process that writes the report.
+5. Tasks that modify an existing multi-file codebase, which is much closer to real engineering work.
+6. Optional Project 04 from my plan: the same loop for embedded C++ controllers with GoogleTest.
 
 ## Project layout
 
 ```
 src/tdd_agent/      spec parser, policy, sandboxes, backends, Test Designer, agents, engine, bench, metrics, reports, CLI
 benchmark/          tasks (spec + acceptance tests), hidden references, mock replies, lock file
-tests/              204 tests, including a fake Ollama server and Docker-marked sandbox tests
+tests/              209 tests, including a fake Ollama server and Docker-marked sandbox tests
 scripts/            laptop benchmark scripts, figures, demo GIF, Claude Code hook
 results/            mutation and security results, the labelled mock demo run
 assets/             figures used in this README
